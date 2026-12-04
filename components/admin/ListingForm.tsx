@@ -12,15 +12,17 @@ import { allAmenities, amenityCatalog, amenityIconKey } from "@/lib/amenities";
 import { DEFAULT_POLICY_ID, STANDARD_POLICIES, findPolicy } from "@/lib/cancellation";
 import { boroughs, type Borough, type Cancellation } from "@/lib/data";
 import { MONTH_KEY, fmtMonth } from "@/lib/pricing";
+import { legacyRooms, roomProblems, syncBedrooms, type Room } from "@/lib/rooms";
 import { useFeedback } from "./feedback";
 import { Icon } from "./icons";
 import LocationPicker from "./LocationPicker";
+import RoomsEditor from "./RoomsEditor";
 import { EmptyState, Field, PageHeader } from "./ui";
 
 // Listings can use uploaded photos (Vercel Blob) or the site's built-in image library.
 const library = [
   "nyc-apartment-living", "furnished-interior", "modern-workspace", "nyc-skyline-apt",
-  "nyc-neighborhood", "apartment-main", "feature-img",
+  "nyc-neighborhood", "apartment-main", "feature-img", "story3",
 ].map((n) => `/images/stock/${n}.jpg`);
 
 const times = Array.from({ length: 17 }, (_, i) => {
@@ -36,6 +38,8 @@ type Form = {
   price: string; availableFrom: string; status: ListingStatus; featured: boolean;
   images: string[]; description: string; amenities: string[];
   address: string; lat: number | null; lng: number | null;
+  /** Spaces, beds and tagged photos (lib/rooms.ts). Bedrooms follow `beds`. */
+  rooms: Room[];
   /** Custom prices for specific months ("YYYY-MM"); each overrides the base price for that month only. */
   customPrices: { month: string; price: string }[];
 };
@@ -52,7 +56,7 @@ const blankForm = (): Form => ({
   cancellation: DEFAULT_POLICY_ID, specialInstructions: "", childrenAllowed: true, utilitiesIncluded: true, smokingAllowed: false, partiesAllowed: false,
   title: "", neighborhood: "", borough: "Manhattan", beds: "1", baths: "1", sqft: "", price: "",
   availableFrom: todayISO(), status: "draft", featured: false, images: [], description: "", amenities: [],
-  address: "", lat: null, lng: null, customPrices: [],
+  address: "", lat: null, lng: null, customPrices: [], rooms: syncBedrooms([], 1),
 });
 
 const toForm = (l: Listing): Form => ({
@@ -63,6 +67,7 @@ const toForm = (l: Listing): Form => ({
   sqft: String(l.sqft), price: String(l.price), availableFrom: l.availableFrom, status: l.status,
   featured: l.featured, images: l.images, description: l.description, amenities: l.amenities,
   address: l.address ?? "", lat: l.lat ?? null, lng: l.lng ?? null,
+  rooms: l.rooms ?? legacyRooms(l.beds),
   customPrices: Object.entries(l.monthlyPrices ?? {}).sort(([a], [b]) => a.localeCompare(b)).map(([month, price]) => ({ month, price: String(price) })),
 });
 
@@ -133,6 +138,10 @@ function ListingForm({ listing }: { listing?: Listing }) {
     if (f.customPrices.some((r) => !MONTH_KEY.test(r.month) || !(Number(r.price) > 0))) e.customPrices = "Each custom price needs a month and a price above 0";
     else if (new Set(months).size !== months.length) e.customPrices = "Each month can only have one custom price";
     if (!findPolicy(f.cancellation, specialPolicies)) e.cancellation = "This policy was removed. Choose another one";
+    if ((statusOverride ?? f.status) === "published") {
+      const problem = roomProblems(f.rooms, Number(f.beds));
+      if (problem) e.rooms = problem;
+    }
     setErrors(e);
     if (Object.keys(e).length) {
       toast("Please fix the highlighted fields", "bad");
@@ -174,6 +183,8 @@ function ListingForm({ listing }: { listing?: Listing }) {
       cancellation: f.cancellation,
       specialInstructions: f.specialInstructions.trim(),
       images: f.images,
+      // Only photos still in the listing stay tagged.
+      rooms: f.rooms.map((r) => ({ ...r, name: r.name.trim(), photos: r.photos.filter((p) => f.images.includes(p)) })),
       description: f.description.trim(),
       amenities: f.amenities,
       updatedAt: new Date().toISOString(),
@@ -200,6 +211,11 @@ function ListingForm({ listing }: { listing?: Listing }) {
         actions={
           <>
             <Link href="/admin/listings" className="a-btn a-btn-outline">Cancel</Link>
+            {listing?.status === "published" && (
+              <a href={`/apartments/${listing.slug}`} target="_blank" rel="noopener" className="a-btn a-btn-outline">
+                <Icon name="external" size={16} /> View on site
+              </a>
+            )}
             {!listing && <button type="button" className="a-btn a-btn-outline" onClick={() => save("draft")}>Save as draft</button>}
             <button type="button" className="a-btn a-btn-primary" onClick={() => (listing ? save() : save("published"))}>
               {listing ? "Save changes" : "Publish"}
@@ -242,7 +258,23 @@ function ListingForm({ listing }: { listing?: Listing }) {
           <section className="a-card grid grid-cols-2 gap-4 p-5 sm:grid-cols-4">
             <h2 className="col-span-full text-lg">Details & pricing</h2>
             <Field label="Bedrooms" hint="0 = studio">
-              {(id) => <input id={id} type="number" min={0} max={10} className="a-input" value={f.beds} onChange={(e) => set("beds", e.target.value)} />}
+              {(id) => (
+                <input
+                  id={id}
+                  type="number"
+                  min={0}
+                  max={10}
+                  className="a-input"
+                  value={f.beds}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    const n = Number(v);
+                    // Keep one bedroom room per bedroom (rooms are added or removed at the end).
+                    setF((p) => ({ ...p, beds: v, rooms: v !== "" && Number.isInteger(n) && n >= 0 && n <= 10 ? syncBedrooms(p.rooms, n) : p.rooms }));
+                    setErrors((er) => ({ ...er, beds: undefined, rooms: undefined }));
+                  }}
+                />
+              )}
             </Field>
             <Field label="Bathrooms">
               {(id) => <input id={id} type="number" min={1} max={10} step={0.5} className="a-input" value={f.baths} onChange={(e) => set("baths", e.target.value)} />}
@@ -402,6 +434,13 @@ function ListingForm({ listing }: { listing?: Listing }) {
             {errors.images && <p className="a-error">{errors.images}</p>}
           </section>
 
+          <RoomsEditor
+            rooms={f.rooms}
+            images={f.images}
+            onChange={(rooms) => set("rooms", rooms)}
+            error={errors.rooms}
+          />
+
           <AmenitiesPicker selected={f.amenities} onToggle={(a) => toggle("amenities", a)} onAdd={(a) => set("amenities", [...f.amenities, a])} />
         </div>
 
@@ -426,7 +465,14 @@ function ListingForm({ listing }: { listing?: Listing }) {
             </label>
           </section>
           {listing && (
-            <p className="px-1 text-xs text-muted">Public URL: /apartments/{listing.slug}</p>
+            <p className="px-1 text-xs text-muted">
+              Public URL:{" "}
+              {listing.status === "published" ? (
+                <a href={`/apartments/${listing.slug}`} target="_blank" rel="noopener" className="text-brand underline underline-offset-2">/apartments/{listing.slug}</a>
+              ) : (
+                <>/apartments/{listing.slug} (live once published)</>
+              )}
+            </p>
           )}
         </aside>
       </div>

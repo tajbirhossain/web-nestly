@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 
 export default function CardGallery({
@@ -17,7 +16,6 @@ export default function CardGallery({
   sizes: string;
   href: string;
 }) {
-  const router = useRouter();
   const track = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
 
@@ -35,7 +33,7 @@ export default function CardGallery({
     <>
       <div
         ref={track}
-        onClick={() => router.push(href)}
+        onClick={() => window.open(href, "_blank", "noopener")}
         onScroll={(e) => setI(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
         className="absolute inset-0 z-[15] flex cursor-pointer snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >

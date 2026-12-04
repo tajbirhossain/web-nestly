@@ -42,6 +42,7 @@ function toApartment(l: Listing): Apartment {
     about: l.description.split(/\n{2,}/).filter(Boolean),
     highlights: l.highlights,
     amenities: l.amenities,
+    rooms: l.rooms,
     featured: l.featured,
     childrenAllowed: l.childrenAllowed,
     terms: {

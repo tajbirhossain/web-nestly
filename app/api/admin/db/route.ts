@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/adminAuth";
 import { TABLES, dbEnabled, isTable, sql } from "@/lib/db";
 import { isPolicyId, sanitizePolicies } from "@/lib/cancellation";
 import { sanitizeMonthlyPrices } from "@/lib/pricing";
+import { sanitizeRooms } from "@/lib/rooms";
 
 // Data endpoint for the admin panel. Every request needs a signed-in admin session
 // (see lib/adminAuth.ts). Table names are checked against an allow-list before being
@@ -36,12 +37,15 @@ type Body =
 const money = (v: unknown, min = 0) => typeof v === "number" && Number.isFinite(v) && v >= min && v <= 1_000_000;
 
 /** Pricing fields on a listing must be sane numbers; custom months must be "YYYY-MM" → positive price. */
+const photosOf = (item: { images?: unknown }) => (Array.isArray(item.images) ? item.images.filter((i): i is string => typeof i === "string") : []);
+
 function listingProblem(item: Record<string, unknown>): string | null {
   if (!money(item.price) || (item.price as number) <= 0) return "Listing price must be a positive number";
   if (item.cleaningFee !== undefined && !money(item.cleaningFee)) return "Cleaning fee must be 0 or more";
   if (item.securityDeposit !== undefined && !money(item.securityDeposit)) return "Security deposit must be 0 or more";
   if (sanitizeMonthlyPrices(item.monthlyPrices) === null) return "Custom monthly prices must use YYYY-MM months and positive prices";
   if (item.cancellation !== undefined && !isPolicyId(item.cancellation)) return "Unknown cancellation policy";
+  if (sanitizeRooms(item.rooms, photosOf(item)) === null) return "Rooms must list a type, a name, beds and photos from this listing";
   return null;
 }
 
@@ -76,6 +80,9 @@ export async function POST(req: Request) {
           const clean = sanitizeMonthlyPrices((item as { monthlyPrices?: unknown }).monthlyPrices)!;
           if (Object.keys(clean).length) Object.assign(item, { monthlyPrices: clean });
           else delete (item as { monthlyPrices?: unknown }).monthlyPrices;
+          // Rooms are stored cleaned: known types, sane bed counts, and only this listing's own photos.
+          const l = item as { rooms?: unknown; images?: unknown };
+          if (l.rooms !== undefined) l.rooms = sanitizeRooms(l.rooms, photosOf(l));
         }
       }
       if (body.table === "settings") {

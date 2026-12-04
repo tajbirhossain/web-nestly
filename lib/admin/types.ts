@@ -1,6 +1,7 @@
 import type { Borough, Terms } from "@/lib/data";
 import type { CancellationPolicy, PolicySnapshot } from "@/lib/cancellation";
 import type { BookingQuote, MonthlyPrices } from "@/lib/pricing";
+import type { Room } from "@/lib/rooms";
 
 export type ListingStatus = "published" | "draft" | "archived";
 export type Listing = {
@@ -26,6 +27,8 @@ export type Listing = {
   lng?: number;
   highlights?: string[];
   images: string[];
+  /** Spaces with their beds and tagged photos. Absent only on listings saved before rooms existed. */
+  rooms?: Room[];
   description: string;
   amenities: string[];
   updatedAt: string;

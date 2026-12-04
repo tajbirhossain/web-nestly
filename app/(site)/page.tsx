@@ -153,10 +153,11 @@ export default async function Home() {
       <section className="border-b border-line bg-white py-14">
         <div className="container-n">
           <p className="mb-8 text-center font-serif text-2xl">Trusted by 2,500+ companies</p>
-          <ul className="flex flex-wrap items-center justify-center gap-x-14 gap-y-6">
+          <ul className="mx-auto grid max-w-5xl grid-cols-3 items-center gap-y-2 md:grid-cols-6">
             {logos.map((l) => (
-              <li key={l.name}>
-                <Image src={l.src} alt={l.name} width={110} height={36} className="h-8 w-auto opacity-60 grayscale" />
+              <li key={l.name} className="flex justify-center">
+                {/* The SVGs carry wide built-in padding, so they need a tall box for the mark itself to read. */}
+                <Image src={l.src} alt={l.name} width={210} height={81} className="h-14 w-auto max-w-full opacity-75 grayscale sm:h-16" />
               </li>
             ))}
           </ul>

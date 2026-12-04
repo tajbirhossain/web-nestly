@@ -38,6 +38,20 @@ describe("amenity catalog", () => {
     expect(amenityIconKey("Washer in unit")).toBe("washer");
   });
 
+  it("has a Bathroom group with the essentials guests look for", () => {
+    const groups = groupAmenities(["Shampoo", "Toilet", "Shower", "Body soap", "Bathtub"]);
+    expect(groups).toEqual([{ title: "Bathroom", items: ["Toilet", "Shower", "Bathtub", "Body soap", "Shampoo"] }]);
+  });
+
+  it("gives custom bathroom names the right icons", () => {
+    expect(amenityIconKey("Rain shower")).toBe("shower");
+    expect(amenityIconKey("Shower gel")).toBe("soap");
+    expect(amenityIconKey("Hair conditioner")).toBe("shampoo");
+    expect(amenityIconKey("Air conditioner")).toBe("snow");
+    expect(amenityIconKey("Second toilet")).toBe("toilet");
+    expect(amenityIconKey("Soaking tub")).toBe("bath");
+  });
+
   it("groups by category in catalog order with unknown names under Other", () => {
     const groups = groupAmenities(["Parking", "Fireplace", "Wi‑Fi", "Elevator", "Smoke alarm"]);
     expect(groups.map((g) => g.title)).toEqual(["Essentials", "Building", "Arrival & parking", "Safety", "Other"]);

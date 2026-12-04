@@ -2,9 +2,15 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
+import type { TourSection } from "@/lib/rooms";
 
-export default function Gallery({ images, title }: { images: string[]; title: string }) {
+/**
+ * Listing photos: a five-photo grid, a photo tour grouped by room ("View all photos"),
+ * and a full-screen lightbox. `tour` comes from photoTour() in lib/rooms.ts.
+ */
+export default function Gallery({ images, title, tour }: { images: string[]; title: string; tour: TourSection[] }) {
   const [open, setOpen] = useState<number | null>(null);
+  const [touring, setTouring] = useState(false);
 
   const step = useCallback(
     (d: number) => setOpen((i) => (i === null ? i : (i + d + images.length) % images.length)),
@@ -12,11 +18,15 @@ export default function Gallery({ images, title }: { images: string[]; title: st
   );
 
   useEffect(() => {
-    if (open === null) return;
+    if (open === null && !touring) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(null);
-      if (e.key === "ArrowRight") step(1);
-      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "Escape") {
+        // Close the lightbox first, then the tour behind it.
+        if (open !== null) setOpen(null);
+        else setTouring(false);
+      }
+      if (open !== null && e.key === "ArrowRight") step(1);
+      if (open !== null && e.key === "ArrowLeft") step(-1);
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
@@ -24,9 +34,11 @@ export default function Gallery({ images, title }: { images: string[]; title: st
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
-  }, [open, step]);
+  }, [open, touring, step]);
 
   const few = images.length < 3;
+  const grouped = tour.length > 1;
+  const roomOf = (src: string) => tour.find((s) => s.photos.includes(src) && s.id !== "more")?.title;
 
   return (
     <>
@@ -36,14 +48,14 @@ export default function Gallery({ images, title }: { images: string[]; title: st
             key={src + i}
             type="button"
             onClick={() => setOpen(i)}
-            aria-label={`Open photo ${i + 1} of ${images.length}`}
+            aria-label={`Open photo ${i + 1} of ${images.length}${roomOf(src) ? `: ${roomOf(src)}` : ""}`}
             className={`relative overflow-hidden bg-soft ${
               i === 0 ? `col-span-4 row-span-2 ${few ? "" : "md:col-span-2"}` : "hidden md:block"
             }`}
           >
             <Image
               src={src}
-              alt={i === 0 ? title : ""}
+              alt={i === 0 ? title : (roomOf(src) ?? "")}
               fill
               priority={i === 0}
               sizes={i === 0 ? "(min-width:768px) 50vw, 100vw" : "25vw"}
@@ -53,15 +65,63 @@ export default function Gallery({ images, title }: { images: string[]; title: st
         ))}
         <button
           type="button"
-          onClick={() => setOpen(0)}
+          onClick={() => setTouring(true)}
           className="absolute bottom-4 left-4 z-10 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-medium shadow transition hover:bg-white"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />
           </svg>
-          View all photos ({images.length})
+          {grouped ? "Photo tour" : "View all photos"} ({images.length})
         </button>
       </div>
+
+      {touring && (
+        <div role="dialog" aria-modal="true" aria-label={`${title}: photo tour`} className="fixed inset-0 z-[90] overflow-y-auto bg-white">
+          <div className="sticky top-0 z-10 flex items-center gap-4 border-b border-line bg-white/95 px-4 py-3 backdrop-blur sm:px-8">
+            <button type="button" aria-label="Close photo tour" onClick={() => setTouring(false)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-2xl hover:bg-soft">
+              ‹
+            </button>
+            <p className="truncate font-medium">{title}</p>
+          </div>
+
+          <div className="mx-auto max-w-4xl px-4 pb-16 sm:px-8">
+            {grouped && (
+              <nav aria-label="Rooms" className="flex gap-4 overflow-x-auto py-6 [scrollbar-width:thin]">
+                {tour.map((s) => (
+                  <a key={s.id} href={`#tour-${s.id}`} className="group w-28 shrink-0 text-sm">
+                    <span className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-soft">
+                      <Image src={s.photos[0]} alt="" fill sizes="112px" className="object-cover transition group-hover:opacity-85" />
+                    </span>
+                    <span className="mt-1.5 block truncate font-medium">{s.title}</span>
+                  </a>
+                ))}
+              </nav>
+            )}
+
+            {tour.map((s) => (
+              <section key={s.id} id={`tour-${s.id}`} className="scroll-mt-20 border-t border-line py-8 first:border-0 md:grid md:grid-cols-[200px_1fr] md:gap-8">
+                <div className="mb-4 md:mb-0">
+                  <h3 className="font-serif text-2xl leading-tight">{s.title}</h3>
+                  {s.caption && <p className="mt-1 text-sm text-muted">{s.caption}</p>}
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {s.photos.map((src, k) => (
+                    <button
+                      key={src}
+                      type="button"
+                      onClick={() => setOpen(images.indexOf(src))}
+                      aria-label={`Open ${s.title} photo ${k + 1}`}
+                      className={`relative overflow-hidden rounded-lg bg-soft ${k % 3 === 0 ? "col-span-2 aspect-[3/2]" : "aspect-square"}`}
+                    >
+                      <Image src={src} alt={`${s.title}, ${title}`} fill sizes="(min-width:768px) 600px, 100vw" className="object-cover" />
+                    </button>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+      )}
 
       {open !== null && (
         <div role="dialog" aria-modal="true" aria-label={`${title} photos`} className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4">
@@ -75,9 +135,12 @@ export default function Gallery({ images, title }: { images: string[]; title: st
             </>
           )}
           <div className="relative h-full max-h-[80vh] w-full max-w-5xl">
-            <Image src={images[open]} alt={`${title} — photo ${open + 1}`} fill sizes="90vw" className="object-contain" />
+            <Image src={images[open]} alt={`${title}: photo ${open + 1}`} fill sizes="90vw" className="object-contain" />
           </div>
-          <p className="absolute bottom-5 text-sm text-white/80">{open + 1} / {images.length}</p>
+          <p className="absolute bottom-5 text-sm text-white/80">
+            {roomOf(images[open]) ? `${roomOf(images[open])} · ` : ""}
+            {open + 1} / {images.length}
+          </p>
         </div>
       )}
     </>

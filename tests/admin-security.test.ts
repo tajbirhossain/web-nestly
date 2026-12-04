@@ -132,6 +132,32 @@ describe("signed-in admin writes are validated", () => {
     expect(db.queries).toHaveLength(0);
   });
 
+  it("stores rooms cleaned: only this listing's photos, one room per photo", async () => {
+    const { cookie } = await login();
+    const rooms = [
+      { id: "br1", type: "bedroom", name: " Primary bedroom ", beds: [{ type: "king", count: 1 }], photos: ["/a.jpg", "https://elsewhere.example/x.jpg"] },
+      { id: "lv", type: "living", name: "Living room", beds: [], photos: ["/a.jpg"] },
+    ];
+    const res = await dbRoute.POST(json("http://localhost/api/admin/db", { op: "save", table: "listings", items: [{ id: "home", price: 1000, images: ["/a.jpg"], rooms }] }, cookie));
+    expect(res.status).toBe(200);
+    const saved = (JSON.parse(db.queries[0].params![0] as string) as { data: { rooms: unknown } }[])[0].data.rooms;
+    expect(saved).toEqual([
+      { id: "br1", type: "bedroom", name: "Primary bedroom", beds: [{ type: "king", count: 1 }], photos: ["/a.jpg"] },
+      { id: "lv", type: "living", name: "Living room", beds: [], photos: [] },
+    ]);
+  });
+
+  it.each([
+    [{ rooms: "two bedrooms" }],
+    [{ rooms: [{ id: "x", type: "garage", name: "Garage", beds: [], photos: [] }] }],
+    [{ rooms: [{ id: "x", type: "bedroom", name: "Bedroom", beds: [{ type: "waterbed", count: 1 }], photos: [] }] }],
+  ])("rejects malformed rooms %j", async (fields) => {
+    const { cookie } = await login();
+    const res = await dbRoute.POST(json("http://localhost/api/admin/db", { op: "save", table: "listings", items: [{ id: "home", price: 1000, images: [], ...fields }] }, cookie));
+    expect(res.status).toBe(422);
+    expect(db.queries).toHaveLength(0);
+  });
+
   it("booking saves strip any client quote and preserve the stored one", async () => {
     const { cookie } = await login();
     const res = await dbRoute.POST(

@@ -9,7 +9,8 @@ export type AmenityIconKey =
   | "wifi" | "snow" | "heat" | "linens" | "iron" | "hairdryer"
   | "kitchen" | "dishwasher" | "fridge" | "microwave" | "coffee"
   | "washer" | "laundry"
-  | "desk" | "chair" | "curtains" | "tv" | "bath"
+  | "desk" | "chair" | "curtains" | "tv"
+  | "bath" | "shower" | "toilet" | "soap" | "shampoo"
   | "elevator" | "doorman" | "gym" | "pool" | "package" | "bike" | "storage" | "paw"
   | "balcony" | "tree"
   | "key" | "parking"
@@ -28,7 +29,6 @@ export const amenityCatalog: AmenityCategory[] = [
       { name: "Heating", icon: "heat" },
       { name: "Towels & linens provided", icon: "linens", filter: true },
       { name: "Iron", icon: "iron" },
-      { name: "Hair dryer", icon: "hairdryer" },
     ],
   },
   {
@@ -39,6 +39,20 @@ export const amenityCatalog: AmenityCategory[] = [
       { name: "Refrigerator", icon: "fridge" },
       { name: "Microwave", icon: "microwave" },
       { name: "Coffee maker", icon: "coffee" },
+    ],
+  },
+  {
+    title: "Bathroom",
+    items: [
+      { name: "Toilet", icon: "toilet" },
+      { name: "Shower", icon: "shower" },
+      { name: "Bathtub", icon: "bath" },
+      { name: "Hot water", icon: "heat" },
+      { name: "Body soap", icon: "soap" },
+      { name: "Shampoo", icon: "shampoo" },
+      { name: "Conditioner", icon: "shampoo" },
+      { name: "Hair dryer", icon: "hairdryer" },
+      { name: "Bidet", icon: "toilet" },
     ],
   },
   {
@@ -55,7 +69,6 @@ export const amenityCatalog: AmenityCategory[] = [
       { name: "Ergonomic chair", icon: "chair" },
       { name: "Blackout curtains", icon: "curtains" },
       { name: "Smart TV", icon: "tv" },
-      { name: "Bathtub", icon: "bath" },
     ],
   },
   {
@@ -106,6 +119,8 @@ const byName = new Map(allAmenities.map((a) => [a.name.toLowerCase(), a]));
 /** Icons for names outside the catalog: older data ("Wide screen TV") and admin-added custom amenities. */
 const fallback: [RegExp, AmenityIconKey][] = [
   [/wi.?fi|internet/i, "wifi"],
+  // Before "air cond": "Hair conditioner" contains that text.
+  [/shampoo|hair cond|^conditioner/i, "shampoo"],
   [/air cond/i, "snow"],
   [/heat/i, "heat"],
   [/dishwasher/i, "dishwasher"],
@@ -121,7 +136,11 @@ const fallback: [RegExp, AmenityIconKey][] = [
   [/\btv\b|television|streaming|netflix/i, "tv"],
   [/hair/i, "hairdryer"],
   [/iron/i, "iron"],
-  [/bath|tub|shower/i, "bath"],
+  // Soap before shower so "Shower gel" gets the soap icon.
+  [/soap|body wash|shower gel|toiletr/i, "soap"],
+  [/shower/i, "shower"],
+  [/toilet|bidet|wc|restroom/i, "toilet"],
+  [/bath|tub/i, "bath"],
   [/linen|towel|bedding/i, "linens"],
   [/elevator|lift/i, "elevator"],
   [/doorman|concierge|lobby/i, "doorman"],

@@ -167,8 +167,8 @@ export function LogoGrid({ logos }: { logos: { name: string; src: string }[] }) 
   return (
     <ul className="grid grid-cols-2 overflow-hidden rounded-3xl border border-line sm:grid-cols-3 lg:grid-cols-6">
       {logos.map((l) => (
-        <li key={l.name} className="flex h-28 items-center justify-center border-b border-r border-line bg-white p-6 [&:nth-child(2n)]:border-r-0 sm:[&:nth-child(2n)]:border-r sm:[&:nth-child(3n)]:border-r-0 lg:[&:nth-child(3n)]:border-r lg:[&:nth-child(6n)]:border-r-0 [&:nth-last-child(-n+2)]:border-b-0 sm:[&:nth-last-child(-n+3)]:border-b-0 lg:[&:nth-last-child(-n+6)]:border-b-0">
-          <Image src={l.src} alt={l.name} width={110} height={36} className="h-8 w-auto opacity-70 grayscale" />
+        <li key={l.name} className="flex h-28 items-center justify-center border-b border-r border-line bg-white p-4 [&:nth-child(2n)]:border-r-0 sm:[&:nth-child(2n)]:border-r sm:[&:nth-child(3n)]:border-r-0 lg:[&:nth-child(3n)]:border-r lg:[&:nth-child(6n)]:border-r-0 [&:nth-last-child(-n+2)]:border-b-0 sm:[&:nth-last-child(-n+3)]:border-b-0 lg:[&:nth-last-child(-n+6)]:border-b-0">
+          <Image src={l.src} alt={l.name} width={210} height={81} className="h-16 w-auto opacity-80 grayscale" />
         </li>
       ))}
     </ul>

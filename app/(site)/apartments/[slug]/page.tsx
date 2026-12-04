@@ -12,7 +12,8 @@ import ListingActions from "@/components/ListingActions";
 import MapView from "@/components/MapView";
 import SectionNav from "@/components/SectionNav";
 import { SqftIcon } from "@/components/ui/icons";
-import { allowsChildren, apartments as sampleHomes, termsOf, money, bedLabel, bedroomRows, features } from "@/lib/data";
+import { allowsChildren, apartments as sampleHomes, termsOf, money, bedLabel, features } from "@/lib/data";
+import { bedSummary, photoTour, sleepingRooms } from "@/lib/rooms";
 import { paragraphs, resolvePolicy } from "@/lib/cancellation";
 import { buildNeighborhoods } from "@/lib/catalog";
 import ReviewForm from "@/components/ReviewForm";
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: PageProps<"/apartments/[slug]
 const nav = [
   { id: "photos", label: "Photos" },
   { id: "about", label: "About this home" },
-  { id: "bedrooms", label: "The bedrooms" },
+  { id: "sleep", label: "Where you'll sleep" },
   { id: "offers", label: "What this home offers" },
   { id: "neighborhood", label: "Neighborhood" },
   { id: "reviews", label: "Reviews" },
@@ -57,6 +58,13 @@ export default function ApartmentPage({ params }: PageProps<"/apartments/[slug]"
     </Suspense>
   );
 }
+
+const BedIcon = () => (
+  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 18v-6.5A2.5 2.5 0 0 1 5.5 9h13a2.5 2.5 0 0 1 2.5 2.5V18M3 15h18M3 18v2M21 18v2" />
+    <path d="M6 9V6.5A1.5 1.5 0 0 1 7.5 5h9A1.5 1.5 0 0 1 18 6.5V9M8 9V8h3v1M13 9V8h3v1" />
+  </svg>
+);
 
 function ApartmentSkeleton() {
   return (
@@ -80,6 +88,8 @@ async function Apartment({ params }: { params: Promise<{ slug: string }> }) {
   const terms = termsOf(apt);
   const policy = resolvePolicy(terms.cancellation, cancellationPolicies);
   const hood = buildNeighborhoods(await getApartments()).find((n) => n.name === apt.neighborhood);
+  const sleeping = sleepingRooms(apt.rooms);
+  const sections = sleeping.length ? nav : nav.filter((n) => n.id !== "sleep");
 
   return (
     <div className="pt-[72px]">
@@ -105,10 +115,10 @@ async function Apartment({ params }: { params: Promise<{ slug: string }> }) {
           </ul>
           <ListingActions slug={apt.slug} title={apt.title} />
         </div>
-        <Gallery images={apt.images} title={apt.title} />
+        <Gallery images={apt.images} title={apt.title} tour={photoTour(apt.images, apt.rooms)} />
       </div>
 
-      <SectionNav items={nav} />
+      <SectionNav items={sections} />
 
       <div className="container-n grid gap-12 pb-20 lg:grid-cols-[1fr_380px]">
         <div>
@@ -136,20 +146,26 @@ async function Apartment({ params }: { params: Promise<{ slug: string }> }) {
             )}
           </section>
 
-          <section id="bedrooms" className={section}>
-            <h2 className={`${h2} mb-6`}>The bedrooms</h2>
-            <div className="grid gap-5 sm:grid-cols-2">
-              {bedroomRows(apt).map((b) => (
-                <div key={b.name}>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-soft">
-                    <Image src={b.photo} alt={`${b.name} with ${b.bed.toLowerCase()}`} fill sizes="(min-width:640px) 25vw, 100vw" className="object-cover" />
+          {sleeping.length > 0 && (
+            <section id="sleep" className={section}>
+              <h2 className={`${h2} mb-6`}>Where you&apos;ll sleep</h2>
+              <div className="grid gap-5 sm:grid-cols-2">
+                {sleeping.map((r) => (
+                  <div key={r.id}>
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-soft">
+                      {r.photos[0] ? (
+                        <Image src={r.photos[0]} alt={`${r.name}: ${bedSummary(r.beds)}`} fill sizes="(min-width:640px) 25vw, 100vw" className="object-cover" />
+                      ) : (
+                        <span className="flex h-full items-center justify-center text-ink/30" aria-hidden><BedIcon /></span>
+                      )}
+                    </div>
+                    <p className="mt-3 font-medium">{r.name}</p>
+                    <p className="text-sm text-muted">{bedSummary(r.beds)}</p>
                   </div>
-                  <p className="mt-3 font-medium">{b.name}</p>
-                  <p className="text-sm text-muted">{b.bed}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section id="offers" className={section}>
             <h2 className={`${h2} mb-5`}>What this home offers</h2>
@@ -176,7 +192,7 @@ async function Apartment({ params }: { params: Promise<{ slug: string }> }) {
               <strong className="font-medium text-ink">{apt.neighborhood}, {apt.borough}.</strong> {hood?.blurb}
             </p>
             <div className="h-[320px] overflow-hidden rounded-3xl border border-line">
-              <MapView pins={[{ slug: apt.slug, title: apt.title, price: apt.price, lat: apt.lat, lng: apt.lng }]} activeSlug={apt.slug} zoom={14} interactive={false} className="h-full w-full" />
+              <MapView pins={[{ slug: apt.slug, title: apt.title, price: apt.price, lat: apt.lat, lng: apt.lng }]} activeSlug={apt.slug} zoom={15} interactive={false} className="h-full w-full" />
             </div>
             <p className="mt-2 text-xs text-muted">Approximate location. The exact address is shared when your stay is confirmed.</p>
           </section>

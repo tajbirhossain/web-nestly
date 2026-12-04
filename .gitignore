@@ -42,3 +42,6 @@ next-env.d.ts
 !.env.example
 .neon
 
+
+# database backups made by migration scripts (contain guest data)
+/db/backups/

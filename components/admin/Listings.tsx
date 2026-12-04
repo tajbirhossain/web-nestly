@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { matches } from "@/lib/admin/calc";
 import { fmtDate } from "@/lib/admin/format";
 import { actions, useDB } from "@/lib/admin/store";
 import type { Listing, ListingStatus } from "@/lib/admin/types";
 import { bedLabel, money } from "@/lib/data";
+import { legacyRooms, roomProblems } from "@/lib/rooms";
 import { useFeedback } from "./feedback";
 import { Icon } from "./icons";
 import { EmptyState, PageHeader, SearchBox, Segmented, StatusBadge } from "./ui";
@@ -16,6 +18,7 @@ const statuses: (ListingStatus | "all")[] = ["all", "published", "draft", "archi
 export default function Listings() {
   const db = useDB();
   const { toast, confirm } = useFeedback();
+  const router = useRouter();
   const [status, setStatus] = useState<ListingStatus | "all">("all");
   const [q, setQ] = useState("");
 
@@ -28,6 +31,12 @@ export default function Listings() {
   );
 
   function setListingStatus(l: Listing, next: ListingStatus) {
+    const problem = next === "published" ? roomProblems(l.rooms ?? legacyRooms(l.beds), l.beds) : null;
+    if (problem) {
+      toast(`${problem}. Finish the rooms, then publish.`, "bad");
+      router.push(`/admin/listings/${l.id}#rooms-title`);
+      return;
+    }
     actions.patch("listings", l.id, { status: next });
     toast(next === "published" ? "Listing published" : next === "draft" ? "Moved to drafts" : "Listing archived");
   }
@@ -112,6 +121,11 @@ export default function Listings() {
                           <button type="button" className="a-btn a-btn-outline a-btn-sm" onClick={() => setListingStatus(l, "published")}>Publish</button>
                         ) : (
                           <button type="button" className="a-btn a-btn-ghost a-btn-sm" onClick={() => setListingStatus(l, "archived")}>Archive</button>
+                        )}
+                        {l.status === "published" && (
+                          <a href={`/apartments/${l.slug}`} target="_blank" rel="noopener" className="a-btn a-btn-ghost a-btn-sm" aria-label={`View ${l.title} on the site (opens in a new tab)`} title="View on site">
+                            <Icon name="external" size={16} />
+                          </a>
                         )}
                         <Link href={`/admin/listings/${l.id}`} className="a-btn a-btn-ghost a-btn-sm" aria-label={`Edit ${l.title}`}><Icon name="edit" size={16} /></Link>
                         <button type="button" className="a-btn a-btn-ghost a-btn-sm" aria-label={`Delete ${l.title}`} onClick={() => remove(l)}><Icon name="trash" size={16} /></button>

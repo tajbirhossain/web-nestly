@@ -1,4 +1,6 @@
 import { allowsChildren, apartments, defaultTerms, termsOf, posts as sitePosts, reviews as siteReviews } from "@/lib/data";
+import type { Room } from "@/lib/rooms";
+import sampleRooms from "@/lib/sample-rooms.json";
 import { NOW } from "./format";
 import type { Booking, DB, HostApplication, Inquiry, Listing, Post, Review } from "./types";
 
@@ -26,6 +28,7 @@ const siteListings: Listing[] = apartments.map((a) => ({
   lng: a.lng,
   highlights: a.highlights,
   images: a.images,
+  rooms: a.rooms,
   description: a.about.join("\n\n"),
   amenities: a.amenities,
   updatedAt: ago(24 * 6),
@@ -242,6 +245,12 @@ const extraListings: Listing[] = [
   },
 ];
 
+/** Demo homes get their tagged rooms (and sample bedroom photo) from lib/sample-rooms.json. */
+function withRooms(l: Listing): Listing {
+  const s = (sampleRooms as Record<string, { images: string[]; rooms: Room[] } | undefined>)[l.slug];
+  return s ? { ...l, images: s.images, rooms: s.rooms } : l;
+}
+
 const bookings: Booking[] = [
   { id: "bk_1001", guestName: "Priya Raman", email: "priya.raman@example.com", phone: "+1 415 555 0132", listingId: "bright-and-sunny-2-bedroom-2-bath-unit", checkIn: "2026-11-15", checkOut: "2027-01-15", adults: 2, children: 1, status: "new", message: "Relocating for work at a hospital nearby. Would love a flexible move-in if possible.", notes: "", createdAt: ago(3) },
   { id: "bk_1002", guestName: "Tom Becker", email: "tbecker@example.com", phone: "+44 7700 900123", listingId: "newly-renovated-2-bedroom-apartment-in-lower-east-side", checkIn: "2026-11-02", checkOut: "2026-12-05", adults: 2, children: 0, status: "new", message: "Two colleagues, visiting for a project.", notes: "", createdAt: ago(7) },
@@ -308,7 +317,7 @@ posts.push({
 });
 
 export const seedDB: DB = {
-  listings: [...siteListings, ...demoListings, ...extraListings],
+  listings: [...siteListings, ...[...demoListings, ...extraListings].map(withRooms)],
   bookings,
   inquiries,
   hosts,

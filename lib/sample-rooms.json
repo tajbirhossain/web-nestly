@@ -1,0 +1,868 @@
+{
+  "bright-and-sunny-2-bedroom-2-bath-unit": {
+    "images": [
+      "/images/stock/nyc-apartment-living.jpg",
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/modern-workspace.jpg",
+      "/images/stock/nyc-skyline-apt.jpg",
+      "/images/stock/feature-img.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "bright-and-sunny-2-bedroom-2-bath-unit-br1",
+        "type": "bedroom",
+        "name": "Primary bedroom",
+        "beds": [
+          {
+            "type": "king",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg"
+        ]
+      },
+      {
+        "id": "bright-and-sunny-2-bedroom-2-bath-unit-br2",
+        "type": "bedroom",
+        "name": "Bedroom 2",
+        "beds": [
+          {
+            "type": "queen",
+            "count": 1
+          }
+        ],
+        "photos": []
+      },
+      {
+        "id": "bright-and-sunny-2-bedroom-2-bath-unit-living",
+        "type": "living",
+        "name": "Living room",
+        "beds": [],
+        "photos": [
+          "/images/stock/nyc-apartment-living.jpg",
+          "/images/stock/furnished-interior.jpg",
+          "/images/stock/modern-workspace.jpg",
+          "/images/stock/nyc-skyline-apt.jpg",
+          "/images/stock/feature-img.jpg"
+        ]
+      }
+    ]
+  },
+  "newly-renovated-2-bedroom-apartment-in-lower-east-side": {
+    "images": [
+      "/images/stock/apartment-main.jpg",
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/nyc-neighborhood.jpg",
+      "/images/stock/modern-workspace.jpg",
+      "/images/stock/nyc-apartment-living.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "newly-renovated-2-bedroom-apartment-in-lower-east-side-br1",
+        "type": "bedroom",
+        "name": "Primary bedroom",
+        "beds": [
+          {
+            "type": "queen",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg"
+        ]
+      },
+      {
+        "id": "newly-renovated-2-bedroom-apartment-in-lower-east-side-br2",
+        "type": "bedroom",
+        "name": "Bedroom 2",
+        "beds": [
+          {
+            "type": "full",
+            "count": 1
+          }
+        ],
+        "photos": []
+      },
+      {
+        "id": "newly-renovated-2-bedroom-apartment-in-lower-east-side-living",
+        "type": "living",
+        "name": "Living room",
+        "beds": [],
+        "photos": [
+          "/images/stock/furnished-interior.jpg",
+          "/images/stock/modern-workspace.jpg",
+          "/images/stock/nyc-apartment-living.jpg"
+        ]
+      },
+      {
+        "id": "newly-renovated-2-bedroom-apartment-in-lower-east-side-kitchen",
+        "type": "kitchen",
+        "name": "Kitchen",
+        "beds": [],
+        "photos": [
+          "/images/stock/apartment-main.jpg"
+        ]
+      }
+    ]
+  },
+  "sophisticated-2br-furnished-apartment-in-ues": {
+    "images": [
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/nyc-apartment-living.jpg",
+      "/images/stock/apartment-main.jpg",
+      "/images/stock/nyc-skyline-apt.jpg",
+      "/images/stock/modern-workspace.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "sophisticated-2br-furnished-apartment-in-ues-br1",
+        "type": "bedroom",
+        "name": "Primary bedroom",
+        "beds": [
+          {
+            "type": "king",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg"
+        ]
+      },
+      {
+        "id": "sophisticated-2br-furnished-apartment-in-ues-br2",
+        "type": "bedroom",
+        "name": "Bedroom 2",
+        "beds": [
+          {
+            "type": "twin",
+            "count": 2
+          }
+        ],
+        "photos": []
+      },
+      {
+        "id": "sophisticated-2br-furnished-apartment-in-ues-living",
+        "type": "living",
+        "name": "Living room",
+        "beds": [],
+        "photos": [
+          "/images/stock/furnished-interior.jpg",
+          "/images/stock/nyc-apartment-living.jpg",
+          "/images/stock/nyc-skyline-apt.jpg",
+          "/images/stock/modern-workspace.jpg"
+        ]
+      },
+      {
+        "id": "sophisticated-2br-furnished-apartment-in-ues-kitchen",
+        "type": "kitchen",
+        "name": "Kitchen",
+        "beds": [],
+        "photos": [
+          "/images/stock/apartment-main.jpg"
+        ]
+      }
+    ]
+  },
+  "2-bed-1bath-furnished-apartment-in-midtown-west": {
+    "images": [
+      "/images/stock/modern-workspace.jpg",
+      "/images/stock/nyc-skyline-apt.jpg",
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/nyc-apartment-living.jpg",
+      "/images/stock/nyc-neighborhood.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "2-bed-1bath-furnished-apartment-in-midtown-west-br1",
+        "type": "bedroom",
+        "name": "Primary bedroom",
+        "beds": [
+          {
+            "type": "queen",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg"
+        ]
+      },
+      {
+        "id": "2-bed-1bath-furnished-apartment-in-midtown-west-br2",
+        "type": "bedroom",
+        "name": "Bedroom 2",
+        "beds": [
+          {
+            "type": "queen",
+            "count": 1
+          }
+        ],
+        "photos": []
+      },
+      {
+        "id": "2-bed-1bath-furnished-apartment-in-midtown-west-living",
+        "type": "living",
+        "name": "Living room",
+        "beds": [],
+        "photos": [
+          "/images/stock/modern-workspace.jpg",
+          "/images/stock/nyc-skyline-apt.jpg",
+          "/images/stock/furnished-interior.jpg",
+          "/images/stock/nyc-apartment-living.jpg"
+        ]
+      }
+    ]
+  },
+  "loft-style-1-bedroom-williamsburg": {
+    "images": [
+      "/images/stock/nyc-skyline-apt.jpg",
+      "/images/stock/modern-workspace.jpg",
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/nyc-neighborhood.jpg",
+      "/images/stock/nyc-apartment-living.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "loft-style-1-bedroom-williamsburg-br1",
+        "type": "bedroom",
+        "name": "Primary bedroom",
+        "beds": [
+          {
+            "type": "queen",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg"
+        ]
+      },
+      {
+        "id": "loft-style-1-bedroom-williamsburg-living",
+        "type": "living",
+        "name": "Living room",
+        "beds": [
+          {
+            "type": "sofa",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/nyc-skyline-apt.jpg",
+          "/images/stock/modern-workspace.jpg",
+          "/images/stock/furnished-interior.jpg",
+          "/images/stock/nyc-apartment-living.jpg"
+        ]
+      }
+    ]
+  },
+  "cozy-studio-greenpoint": {
+    "images": [
+      "/images/stock/nyc-neighborhood.jpg",
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/nyc-apartment-living.jpg",
+      "/images/stock/modern-workspace.jpg",
+      "/images/stock/nyc-skyline-apt.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "cozy-studio-greenpoint-studio",
+        "type": "living",
+        "name": "Studio",
+        "beds": [
+          {
+            "type": "queen",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg",
+          "/images/stock/furnished-interior.jpg",
+          "/images/stock/nyc-apartment-living.jpg",
+          "/images/stock/modern-workspace.jpg",
+          "/images/stock/nyc-skyline-apt.jpg"
+        ]
+      }
+    ]
+  },
+  "spacious-3-bedroom-concourse-bronx": {
+    "images": [
+      "/images/stock/nyc-apartment-living.jpg",
+      "/images/stock/feature-img.jpg",
+      "/images/stock/apartment-main.jpg",
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/modern-workspace.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "spacious-3-bedroom-concourse-bronx-br1",
+        "type": "bedroom",
+        "name": "Primary bedroom",
+        "beds": [
+          {
+            "type": "king",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg"
+        ]
+      },
+      {
+        "id": "spacious-3-bedroom-concourse-bronx-br2",
+        "type": "bedroom",
+        "name": "Bedroom 2",
+        "beds": [
+          {
+            "type": "queen",
+            "count": 1
+          }
+        ],
+        "photos": []
+      },
+      {
+        "id": "spacious-3-bedroom-concourse-bronx-br3",
+        "type": "bedroom",
+        "name": "Bedroom 3",
+        "beds": [
+          {
+            "type": "twin",
+            "count": 2
+          }
+        ],
+        "photos": []
+      },
+      {
+        "id": "spacious-3-bedroom-concourse-bronx-living",
+        "type": "living",
+        "name": "Living room",
+        "beds": [
+          {
+            "type": "sofa",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/nyc-apartment-living.jpg",
+          "/images/stock/feature-img.jpg",
+          "/images/stock/furnished-interior.jpg",
+          "/images/stock/modern-workspace.jpg"
+        ]
+      },
+      {
+        "id": "spacious-3-bedroom-concourse-bronx-kitchen",
+        "type": "kitchen",
+        "name": "Kitchen",
+        "beds": [],
+        "photos": [
+          "/images/stock/apartment-main.jpg"
+        ]
+      }
+    ]
+  },
+  "modern-1-bedroom-jersey-city-waterfront": {
+    "images": [
+      "/images/stock/nyc-skyline-apt.jpg",
+      "/images/stock/modern-workspace.jpg",
+      "/images/stock/nyc-apartment-living.jpg",
+      "/images/stock/nyc-neighborhood.jpg",
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "modern-1-bedroom-jersey-city-waterfront-br1",
+        "type": "bedroom",
+        "name": "Primary bedroom",
+        "beds": [
+          {
+            "type": "queen",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg"
+        ]
+      },
+      {
+        "id": "modern-1-bedroom-jersey-city-waterfront-living",
+        "type": "living",
+        "name": "Living room",
+        "beds": [],
+        "photos": [
+          "/images/stock/nyc-skyline-apt.jpg",
+          "/images/stock/modern-workspace.jpg",
+          "/images/stock/nyc-apartment-living.jpg",
+          "/images/stock/furnished-interior.jpg"
+        ]
+      }
+    ]
+  },
+  "chelsea-1br-high-line": {
+    "images": [
+      "/images/stock/nyc-apartment-living.jpg",
+      "/images/stock/feature-img.jpg",
+      "/images/stock/modern-workspace.jpg",
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/apartment-main.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "chelsea-1br-high-line-br1",
+        "type": "bedroom",
+        "name": "Primary bedroom",
+        "beds": [
+          {
+            "type": "queen",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg"
+        ]
+      },
+      {
+        "id": "chelsea-1br-high-line-living",
+        "type": "living",
+        "name": "Living room",
+        "beds": [],
+        "photos": [
+          "/images/stock/nyc-apartment-living.jpg",
+          "/images/stock/feature-img.jpg",
+          "/images/stock/modern-workspace.jpg",
+          "/images/stock/furnished-interior.jpg"
+        ]
+      },
+      {
+        "id": "chelsea-1br-high-line-kitchen",
+        "type": "kitchen",
+        "name": "Kitchen",
+        "beds": [],
+        "photos": [
+          "/images/stock/apartment-main.jpg"
+        ]
+      }
+    ]
+  },
+  "west-village-studio": {
+    "images": [
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/nyc-neighborhood.jpg",
+      "/images/stock/apartment-main.jpg",
+      "/images/stock/modern-workspace.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "west-village-studio-studio",
+        "type": "living",
+        "name": "Studio",
+        "beds": [
+          {
+            "type": "queen",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg",
+          "/images/stock/furnished-interior.jpg",
+          "/images/stock/modern-workspace.jpg"
+        ]
+      },
+      {
+        "id": "west-village-studio-kitchen",
+        "type": "kitchen",
+        "name": "Kitchen",
+        "beds": [],
+        "photos": [
+          "/images/stock/apartment-main.jpg"
+        ]
+      }
+    ]
+  },
+  "harlem-2br-brownstone": {
+    "images": [
+      "/images/stock/feature-img.jpg",
+      "/images/stock/nyc-apartment-living.jpg",
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/nyc-skyline-apt.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "harlem-2br-brownstone-br1",
+        "type": "bedroom",
+        "name": "Primary bedroom",
+        "beds": [
+          {
+            "type": "queen",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg"
+        ]
+      },
+      {
+        "id": "harlem-2br-brownstone-br2",
+        "type": "bedroom",
+        "name": "Bedroom 2",
+        "beds": [
+          {
+            "type": "full",
+            "count": 1
+          }
+        ],
+        "photos": []
+      },
+      {
+        "id": "harlem-2br-brownstone-living",
+        "type": "living",
+        "name": "Living room",
+        "beds": [],
+        "photos": [
+          "/images/stock/feature-img.jpg",
+          "/images/stock/nyc-apartment-living.jpg",
+          "/images/stock/furnished-interior.jpg",
+          "/images/stock/nyc-skyline-apt.jpg"
+        ]
+      }
+    ]
+  },
+  "dumbo-1br-bridge-views": {
+    "images": [
+      "/images/stock/nyc-skyline-apt.jpg",
+      "/images/stock/nyc-apartment-living.jpg",
+      "/images/stock/modern-workspace.jpg",
+      "/images/stock/apartment-main.jpg",
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "dumbo-1br-bridge-views-br1",
+        "type": "bedroom",
+        "name": "Primary bedroom",
+        "beds": [
+          {
+            "type": "king",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg"
+        ]
+      },
+      {
+        "id": "dumbo-1br-bridge-views-living",
+        "type": "living",
+        "name": "Living room",
+        "beds": [],
+        "photos": [
+          "/images/stock/nyc-skyline-apt.jpg",
+          "/images/stock/nyc-apartment-living.jpg",
+          "/images/stock/modern-workspace.jpg",
+          "/images/stock/furnished-interior.jpg"
+        ]
+      },
+      {
+        "id": "dumbo-1br-bridge-views-kitchen",
+        "type": "kitchen",
+        "name": "Kitchen",
+        "beds": [],
+        "photos": [
+          "/images/stock/apartment-main.jpg"
+        ]
+      }
+    ]
+  },
+  "bushwick-2br-creative": {
+    "images": [
+      "/images/stock/apartment-main.jpg",
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/modern-workspace.jpg",
+      "/images/stock/nyc-neighborhood.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "bushwick-2br-creative-br1",
+        "type": "bedroom",
+        "name": "Primary bedroom",
+        "beds": [
+          {
+            "type": "queen",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg"
+        ]
+      },
+      {
+        "id": "bushwick-2br-creative-br2",
+        "type": "bedroom",
+        "name": "Bedroom 2",
+        "beds": [
+          {
+            "type": "full",
+            "count": 1
+          }
+        ],
+        "photos": []
+      },
+      {
+        "id": "bushwick-2br-creative-living",
+        "type": "living",
+        "name": "Living room",
+        "beds": [],
+        "photos": [
+          "/images/stock/furnished-interior.jpg",
+          "/images/stock/modern-workspace.jpg"
+        ]
+      },
+      {
+        "id": "bushwick-2br-creative-kitchen",
+        "type": "kitchen",
+        "name": "Kitchen",
+        "beds": [],
+        "photos": [
+          "/images/stock/apartment-main.jpg"
+        ]
+      }
+    ]
+  },
+  "brooklyn-heights-3br": {
+    "images": [
+      "/images/stock/nyc-apartment-living.jpg",
+      "/images/stock/feature-img.jpg",
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/apartment-main.jpg",
+      "/images/stock/nyc-skyline-apt.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "brooklyn-heights-3br-br1",
+        "type": "bedroom",
+        "name": "Primary bedroom",
+        "beds": [
+          {
+            "type": "king",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg"
+        ]
+      },
+      {
+        "id": "brooklyn-heights-3br-br2",
+        "type": "bedroom",
+        "name": "Bedroom 2",
+        "beds": [
+          {
+            "type": "queen",
+            "count": 1
+          }
+        ],
+        "photos": []
+      },
+      {
+        "id": "brooklyn-heights-3br-br3",
+        "type": "bedroom",
+        "name": "Bedroom 3",
+        "beds": [
+          {
+            "type": "twin",
+            "count": 2
+          }
+        ],
+        "photos": []
+      },
+      {
+        "id": "brooklyn-heights-3br-living",
+        "type": "living",
+        "name": "Living room",
+        "beds": [
+          {
+            "type": "sofa",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/nyc-apartment-living.jpg",
+          "/images/stock/feature-img.jpg",
+          "/images/stock/furnished-interior.jpg",
+          "/images/stock/nyc-skyline-apt.jpg"
+        ]
+      },
+      {
+        "id": "brooklyn-heights-3br-kitchen",
+        "type": "kitchen",
+        "name": "Kitchen",
+        "beds": [],
+        "photos": [
+          "/images/stock/apartment-main.jpg"
+        ]
+      }
+    ]
+  },
+  "riverdale-2br-hudson": {
+    "images": [
+      "/images/stock/nyc-skyline-apt.jpg",
+      "/images/stock/apartment-main.jpg",
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/nyc-apartment-living.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "riverdale-2br-hudson-br1",
+        "type": "bedroom",
+        "name": "Primary bedroom",
+        "beds": [
+          {
+            "type": "queen",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg"
+        ]
+      },
+      {
+        "id": "riverdale-2br-hudson-br2",
+        "type": "bedroom",
+        "name": "Bedroom 2",
+        "beds": [
+          {
+            "type": "queen",
+            "count": 1
+          }
+        ],
+        "photos": []
+      },
+      {
+        "id": "riverdale-2br-hudson-living",
+        "type": "living",
+        "name": "Living room",
+        "beds": [],
+        "photos": [
+          "/images/stock/nyc-skyline-apt.jpg",
+          "/images/stock/furnished-interior.jpg",
+          "/images/stock/nyc-apartment-living.jpg"
+        ]
+      },
+      {
+        "id": "riverdale-2br-hudson-kitchen",
+        "type": "kitchen",
+        "name": "Kitchen",
+        "beds": [],
+        "photos": [
+          "/images/stock/apartment-main.jpg"
+        ]
+      }
+    ]
+  },
+  "hoboken-studio-pier": {
+    "images": [
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/modern-workspace.jpg",
+      "/images/stock/nyc-neighborhood.jpg",
+      "/images/stock/nyc-apartment-living.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "hoboken-studio-pier-studio",
+        "type": "living",
+        "name": "Studio",
+        "beds": [
+          {
+            "type": "full",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg",
+          "/images/stock/furnished-interior.jpg",
+          "/images/stock/modern-workspace.jpg",
+          "/images/stock/nyc-apartment-living.jpg"
+        ]
+      }
+    ]
+  },
+  "sunny-studio-astoria": {
+    "images": [
+      "/images/stock/furnished-interior.jpg",
+      "/images/stock/nyc-neighborhood.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "sunny-studio-astoria-studio",
+        "type": "living",
+        "name": "Studio",
+        "beds": [
+          {
+            "type": "full",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg",
+          "/images/stock/furnished-interior.jpg"
+        ]
+      }
+    ]
+  },
+  "garden-1br-park-slope": {
+    "images": [
+      "/images/stock/nyc-apartment-living.jpg",
+      "/images/stock/apartment-main.jpg",
+      "/images/stock/story3.jpg"
+    ],
+    "rooms": [
+      {
+        "id": "garden-1br-park-slope-br1",
+        "type": "bedroom",
+        "name": "Primary bedroom",
+        "beds": [
+          {
+            "type": "queen",
+            "count": 1
+          }
+        ],
+        "photos": [
+          "/images/stock/story3.jpg"
+        ]
+      },
+      {
+        "id": "garden-1br-park-slope-living",
+        "type": "living",
+        "name": "Living room",
+        "beds": [],
+        "photos": [
+          "/images/stock/nyc-apartment-living.jpg"
+        ]
+      },
+      {
+        "id": "garden-1br-park-slope-kitchen",
+        "type": "kitchen",
+        "name": "Kitchen",
+        "beds": [],
+        "photos": [
+          "/images/stock/apartment-main.jpg"
+        ]
+      }
+    ]
+  }
+}

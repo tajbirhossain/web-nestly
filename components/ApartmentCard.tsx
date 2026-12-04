@@ -79,7 +79,7 @@ export default function ApartmentCard({
           </li>
         </ul>
         <h3 className="mt-3 line-clamp-1 text-[15px] font-sans font-medium leading-snug">
-          <Link href={`/apartments/${apt.slug}`} className="after:absolute after:inset-0 after:z-10 after:rounded-3xl">
+          <Link href={`/apartments/${apt.slug}`} target="_blank" rel="noopener" className="after:absolute after:inset-0 after:z-10 after:rounded-3xl">
             {apt.title}
           </Link>
         </h3>

@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "db:setup": "node --env-file=.env.local scripts/db-setup.mjs"
+    "db:setup": "node --env-file=.env.local scripts/db-setup.mjs",
+    "db:migrate-rooms": "node --env-file=.env.local scripts/migrate-rooms.mjs"
   },
   "dependencies": {
     "@neon/config": "^1.10.0",

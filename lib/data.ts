@@ -1,5 +1,8 @@
 // Content ported from the WordPress build (dev.nestly.nyc).
 
+import type { Room } from "./rooms";
+import sampleRooms from "./sample-rooms.json";
+
 const S = "/images/stock";
 
 export type Borough = "Manhattan" | "Bronx" | "Brooklyn" | "New Jersey";
@@ -24,6 +27,8 @@ export type Apartment = {
   about: string[];
   highlights?: string[];
   amenities: string[];
+  /** Spaces, sleeping arrangements and the photos tagged to each (see lib/rooms.ts). */
+  rooms?: Room[];
   featured?: boolean;
   /** Hosts can block children. Undefined means children are welcome. */
   childrenAllowed?: boolean;
@@ -259,17 +264,12 @@ const listings: Apartment[] = [
   },
 ];
 
-export const apartments: Apartment[] = listings.map((a) => ({ ...a, images: fillPhotos(a.images) }));
-
-/** "Master bedroom — King bed" style rows, derived from the bedroom count (sample data). */
-export const bedroomRows = (a: Apartment) =>
-  a.beds === 0
-    ? [{ name: "Sleeping area", bed: "Queen bed", photo: a.images[1] ?? a.images[0] }]
-    : Array.from({ length: a.beds }, (_, i) => ({
-        name: i === 0 ? "Primary bedroom" : `Bedroom ${i + 1}`,
-        bed: i === 0 ? "King bed" : "Queen bed",
-        photo: a.images[(i + 1) % a.images.length],
-      }));
+// Sample homes carry tagged rooms (lib/sample-rooms.json, shared with the db migration script).
+const sampleSpaces = sampleRooms as Record<string, { images: string[]; rooms: Room[] } | undefined>;
+export const apartments: Apartment[] = listings.map((a) => {
+  const s = sampleSpaces[a.slug];
+  return { ...a, images: s?.images ?? fillPhotos(a.images), rooms: s?.rooms };
+});
 
 /** Neighborhoods that currently have at least one listing, for filters. */
 export const listedAreas = [...new Set(apartments.map((a) => a.neighborhood))];
