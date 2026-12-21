@@ -31,10 +31,6 @@ export default async function ReviewsPage() {
             </figure>
           ))}
         </div>
-        <p className="mt-8 text-center text-sm text-muted">
-          Nestly and NYC Holiday Rentals are the same business.{" "}
-          <a href="https://www.trustpilot.com/review/nycholidayrentals.com" target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-4">Read these reviews on Trustpilot</a>
-        </p>
       </Section>
       <Section tone="soft">
         <div className="mx-auto max-w-2xl">
