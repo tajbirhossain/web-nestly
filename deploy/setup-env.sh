@@ -22,5 +22,10 @@ ADMIN_SESSION_SECRET='$(openssl rand -hex 32)'
 DEPLOY_SECRET='$(openssl rand -hex 32)'
 NEXT_PUBLIC_SITE_URL='https://nestly.nyc'
 EOF
+if [ -f "$HOME/nestly-import/nestly.sql" ]; then
+  MYSQL_PWD="$DB_PASS" mysql --default-character-set=utf8mb4 -u "$DB_USER" nestly_site < "$HOME/nestly-import/nestly.sql"
+  mv "$HOME/nestly-import/nestly.sql" "$HOME/nestly-import/nestly.sql.imported"
+  echo "Imported the listings, reviews and other data."
+fi
 mkdir -p "$APP/tmp" && touch "$APP/tmp/restart.txt"
 echo "Saved $APP/.env"
