@@ -5,8 +5,9 @@ import sampleRooms from "./sample-rooms.json";
 
 const S = "/images/stock";
 
-export type Borough = "Manhattan" | "Bronx" | "Brooklyn" | "New Jersey";
-export const boroughs: Borough[] = ["Manhattan", "Bronx", "Brooklyn", "New Jersey"];
+// Nestly covers Manhattan only.
+export type Borough = "Manhattan";
+export const boroughs: Borough[] = ["Manhattan"];
 
 export type Apartment = {
   slug: string;
@@ -185,83 +186,6 @@ const listings: Apartment[] = [
     ],
     amenities: ["Wi‑Fi", "Air conditioning", "Fully equipped kitchen", "Dedicated workspace", "Towels & linens provided"],
   },
-  {
-    slug: "loft-style-1-bedroom-williamsburg",
-    title: "Loft-Style 1 Bedroom with Skyline Views",
-    neighborhood: "Williamsburg",
-    borough: "Brooklyn",
-    beds: 1,
-    baths: 1,
-    sqft: 700,
-    price: 4400,
-    lat: 40.7143,
-    lng: -73.9614,
-    availableFrom: "2026-11-20",
-    images: [IMG.skyline, IMG.work, IMG.interior, IMG.hood],
-    about: [
-      "High ceilings, big windows and open space a few blocks from the waterfront and the L train. A creative, light-filled loft ready for a month or longer.",
-    ],
-    amenities: ["Wi‑Fi", "Air conditioning", "Fully equipped kitchen", "Washer/dryer in unit", "Dedicated workspace", "Pets allowed"],
-    featured: true,
-    childrenAllowed: false,
-    terms: { minGuestAge: 25, specialInstructions: "Quiet hours 10 PM–8 AM. Please remove shoes inside; the building has no elevator (4th-floor walk-up)." },
-  },
-  {
-    slug: "cozy-studio-greenpoint",
-    title: "Cozy Studio in Greenpoint",
-    neighborhood: "Greenpoint",
-    borough: "Brooklyn",
-    beds: 0,
-    baths: 1,
-    sqft: 420,
-    price: 3300,
-    lat: 40.7304,
-    lng: -73.9544,
-    availableFrom: "2026-12-01",
-    images: [IMG.hood, IMG.interior, IMG.living],
-    about: [
-      "Quiet charm with skyline views — a smartly laid-out studio for a solo traveler or remote worker who wants to settle into a neighborhood.",
-    ],
-    amenities: ["Wi‑Fi", "Air conditioning", "Dedicated workspace", "Towels & linens provided"],
-    childrenAllowed: false,
-  },
-  {
-    slug: "spacious-3-bedroom-concourse-bronx",
-    title: "Spacious 3 Bedroom Near Yankee Stadium",
-    neighborhood: "Concourse",
-    borough: "Bronx",
-    beds: 3,
-    baths: 2,
-    sqft: 1100,
-    price: 4200,
-    lat: 40.8296,
-    lng: -73.9262,
-    availableFrom: "2026-11-12",
-    images: [IMG.living, IMG.feature, IMG.main, IMG.interior],
-    about: [
-      "Room for the whole team or family: a bright three bedroom with a full kitchen, steps from the subway and a quick ride to Midtown.",
-    ],
-    amenities: ["Wi‑Fi", "Air conditioning", "Fully equipped kitchen", "Dishwasher", "Pets allowed", "Towels & linens provided"],
-  },
-  {
-    slug: "modern-1-bedroom-jersey-city-waterfront",
-    title: "Modern 1 Bedroom with Manhattan Views",
-    neighborhood: "Jersey City",
-    borough: "New Jersey",
-    beds: 1,
-    baths: 1,
-    sqft: 690,
-    price: 3700,
-    lat: 40.7178,
-    lng: -74.0431,
-    availableFrom: "2026-11-18",
-    terms: { cancellation: "strict", minGuestAge: 21, cleaningFee: 225 },
-    images: [IMG.skyline, IMG.work, IMG.living, IMG.hood],
-    about: [
-      "A polished one bedroom on the Jersey City waterfront with skyline views and the PATH train to Manhattan minutes away.",
-    ],
-    amenities: ["Wi‑Fi", "Air conditioning", "Fully equipped kitchen", "Dedicated workspace", "Doorman", "Gym"],
-  },
 ];
 
 // Sample homes carry tagged rooms (lib/sample-rooms.json, shared with the db migration script).
@@ -289,10 +213,6 @@ export const neighborhoods = [
   { name: "Lower East Side", borough: "Manhattan", blurb: "Energy, restaurants, and downtown access.", image: `${S}/apartment-main.jpg` },
   { name: "Gramercy / Murray Hill", borough: "Manhattan", blurb: "Polished and walkable.", image: `${S}/furnished-interior.jpg` },
   { name: "Village", borough: "Manhattan", blurb: "West & East Village character.", image: `${S}/modern-workspace.jpg` },
-  { name: "Williamsburg", borough: "Brooklyn", blurb: "Creative energy across the river.", image: `${S}/nyc-skyline-apt.jpg` },
-  { name: "Greenpoint", borough: "Brooklyn", blurb: "Quiet charm with skyline views.", image: `${S}/nyc-neighborhood.jpg` },
-  { name: "Concourse", borough: "Bronx", blurb: "Roomy apartments by the subway and Yankee Stadium.", image: `${S}/nyc-apartment-living.jpg` },
-  { name: "Jersey City", borough: "New Jersey", blurb: "Waterfront views and the PATH train to Manhattan.", image: `${S}/nyc-skyline-apt.jpg` },
 ];
 
 export const features = [
@@ -327,15 +247,15 @@ export const logos = [
   { name: "Uber", src: "/images/logos/uber-logo.svg" },
 ];
 
-// Testimonials from the WordPress homepage (dev.nestly.nyc). These are the
-// client's draft/placeholder reviews — replace with verified guest reviews.
+// Real reviews of NYC Holiday Rentals (the same business), copied word for word from
+// https://www.trustpilot.com/review/nycholidayrentals.com
 export const reviews = [
-  { name: "John Doe", role: "Stayed in Manhattan Apt", text: "The apartment was absolutely spotless and beautifully styled. The location was perfect for checking out local restaurants. Highly recommended!" },
-  { name: "Sarah Jenkins", role: "Stayed in Lower East Side", text: "Communication with the host was incredibly smooth. The space felt exactly like the photos — cozy, premium, and well-lit. Will book again." },
-  { name: "Michael R.", role: "Stayed in Brooklyn Suite", text: "Incredible value for the price. Fast Wi‑Fi, premium amenities, and a very comfortable bed. Perfect for remote working or a quick getaway." },
-  { name: "Emma Watson", role: "Stayed in Luxury Penthouse", text: "An absolute gem! The terrace view was stunning, and check-in was incredibly automated and simple. 10/10 stay." },
-  { name: "David K.", role: "Stayed in Studio Apt", text: "Incredibly well-designed space. It makes perfect use of space and felt much larger than it is. Super close to the subway station." },
-  { name: "Jessica M.", role: "Stayed in Cozy Loft", text: "Clean, quiet, and peaceful. The host provided great local recommendations. Perfect for an extended stay while traveling." },
+  { name: "Michael", role: "NYC Holiday Rentals guest, via Trustpilot", date: "2024-06-29", text: "So much more than I could have asked for! The staff was excellent, and the rooms were clean as could be. Washer and dryer were a big plus along with the other amenities. 10/10 would stay again!" },
+  { name: "Ben Dewald", role: "NYC Holiday Rentals guest, via Trustpilot", date: "2024-06-10", text: "My stay at NYC Holiday Rentals was great! Rooms were spacious, clean, and well lit during the day. The location was also perfect! Didn't have to use a cab once. Explored Manhattan during the day and found a lot of great bars and restaurants nearby. Would definitely recommend!" },
+  { name: "Shane Pesanka", role: "NYC Holiday Rentals guest, via Trustpilot", date: "2024-06-07", text: "If you are looking to get the best experience out your New York City trip, then I would highly recommend this company. The apartments are very comfortable and give you the feeling of being home. And there is no shortage of restaurants, bars, and things to do nearby. Everything is pretty much in walking distance!" },
+  { name: "Renata Muzis", role: "NYC Holiday Rentals guest, via Trustpilot", date: "2024-06-07", text: "Great stay! Highly recommend" },
+  { name: "María Fernanda Aristizábal", role: "NYC Holiday Rentals guest, via Trustpilot", date: "2024-06-06", text: "I booked an apartment with this company, everything was excellent since the first moment we were interested in rent a porperty with them.\n\nAll in the apartment was great, beautiful and comfortable. The people that helped us with the check in and all request was really helpfull and nice.\n\nThe options of properties they have are really good." },
+  { name: "Delmari Marcano", role: "NYC Holiday Rentals guest, via Trustpilot", date: "2024-06-06", text: "I loved the experience and the service with this company, I totally recommend it. Thank you!" },
 ];
 
 export const lifestyles = [
@@ -361,7 +281,7 @@ export const posts = [
     body: [
       "New York rewards people who plan their housing like a project, not a weekend trip. If you need a place for 30 days or longer, a Nestly furnished apartment is built for that rhythm — utilities on, kitchen stocked for real cooking, and a host team that confirms every stay personally.",
       "## Start with neighborhood fit",
-      "Upper East Side for quieter residential blocks, Lower Manhattan for walkable downtown energy, or ask us for UWS / Brooklyn options as inventory grows. Match commute, parks, and grocery access to how you actually live.",
+      "Upper East Side for quieter residential blocks, Lower Manhattan for walkable downtown energy, or ask us about Upper West Side options as inventory grows. Match commute, parks, and grocery access to how you actually live.",
       "## Ask about what's included",
       "Most Nestly homes include utilities and high-speed Wi‑Fi. Confirm beds, desks, and laundry before you request to book so there are no surprises on move-in day.",
       "## Request to book — we confirm",
@@ -402,12 +322,12 @@ export const posts = [
   },
 ];
 
-/** "Where" picker options: the four areas Nestly covers, with how many homes are live in each. */
+/** "Where" picker options: Manhattan neighborhoods, with how many homes are live in each. */
 export const areaOptions: { value: string; label: string; hint?: string }[] = [
-  { value: "", label: "Anywhere", hint: `${apartments.length} homes across ${boroughs.length} areas` },
-  ...boroughs.map((b) => {
-    const count = apartments.filter((a) => a.borough === b).length;
-    return { value: b, label: b, hint: count ? `${count} home${count > 1 ? "s" : ""}` : "Coming soon" };
+  { value: "", label: "Anywhere in Manhattan", hint: `${apartments.length} homes` },
+  ...[...new Set([...neighborhoods.map((n) => n.name), ...listedAreas])].map((name) => {
+    const count = apartments.filter((a) => a.neighborhood === name).length;
+    return { value: name, label: name, hint: count ? `${count} home${count > 1 ? "s" : ""}` : "Coming soon" };
   }),
 ];
 

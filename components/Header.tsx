@@ -34,14 +34,14 @@ export default function Header() {
       }`}
     >
       <div className={`${pathname === "/apartments" ? "px-4 lg:px-6" : "container-n"} flex h-[72px] items-center justify-between gap-6`}>
-        <Link href="/" aria-label="Nestly home" className="shrink-0">
+        <Link href="/" aria-label="Nestly home" className="shrink-0 cursor-pointer">
           <Image
             src={overHero ? "/images/brand/logo-white.png" : "/images/brand/logo.png"}
             alt="Nestly"
             width={110}
             height={32}
             priority
-            className="h-8 w-auto" style={{ width: "auto", height: 32 }}
+            className="h-8 w-auto cursor-pointer select-none" style={{ width: "auto", height: 32 }}
           />
         </Link>
 

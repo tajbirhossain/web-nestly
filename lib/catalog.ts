@@ -1,4 +1,4 @@
-import { boroughs, neighborhoods as knownAreas, type Apartment, type Borough } from "@/lib/data";
+import { neighborhoods as knownAreas, type Apartment, type Borough } from "@/lib/data";
 
 // Search facets and the neighborhoods list, derived from the live listings so
 // anything added in the admin shows up in the dropdown, slider and neighborhoods page.
@@ -11,10 +11,10 @@ export const PRICE_STEP = 500;
 
 export function buildAreaOptions(apartments: Apartment[]): AreaOption[] {
   return [
-    { value: "", label: "Anywhere", hint: `${apartments.length} home${apartments.length === 1 ? "" : "s"} across ${boroughs.length} areas` },
-    ...boroughs.map((b) => {
-      const count = apartments.filter((a) => a.borough === b).length;
-      return { value: b, label: b, hint: count ? `${count} home${count > 1 ? "s" : ""}` : "Coming soon" };
+    { value: "", label: "Anywhere in Manhattan", hint: `${apartments.length} home${apartments.length === 1 ? "" : "s"}` },
+    ...buildNeighborhoods(apartments).map(({ name }) => {
+      const count = apartments.filter((a) => a.neighborhood === name).length;
+      return { value: name, label: name, hint: count ? `${count} home${count > 1 ? "s" : ""}` : "Coming soon" };
     }),
   ];
 }

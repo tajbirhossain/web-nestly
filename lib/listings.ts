@@ -9,9 +9,6 @@ import { dbEnabled, sql } from "@/lib/db";
 
 const CENTER: Record<Borough, [number, number]> = {
   Manhattan: [40.7831, -73.9712],
-  Bronx: [40.8448, -73.8648],
-  Brooklyn: [40.6782, -73.9442],
-  "New Jersey": [40.7178, -74.0431],
 };
 
 /** Listings made in the admin have no coordinates; spread them around their borough so pins don't stack. */

@@ -128,7 +128,7 @@ export default async function Home() {
 
       {/* Reviews */}
       <Section tone="soft">
-        <Heading center kicker="Guest voices" title="Reviews from our recent customers" />
+        <Heading center kicker="Guest voices" title="Reviews from our guests" />
         <ReviewsCarousel items={reviews} />
       </Section>
 
@@ -206,7 +206,7 @@ export default async function Home() {
           {neighborhoods.slice(0, 4).map((n) => (
             <Link
               key={n.name}
-              href={`/apartments?area=${encodeURIComponent(n.borough)}`}
+              href={`/apartments?area=${encodeURIComponent(n.name)}`}
               className="group relative block aspect-[3/4] overflow-hidden rounded-3xl"
             >
               <Image src={n.image} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />

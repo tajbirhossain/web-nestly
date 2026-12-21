@@ -25,7 +25,6 @@ const cols = [
     title: "Hosts",
     links: [
       ["Become a host", "/become-a-host"],
-      ["How hosting works", "/how-it-works"],
     ],
   },
   {

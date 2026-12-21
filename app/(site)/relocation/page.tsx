@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   { q: "How long can I stay while I search for a permanent home?", a: "Stays start at 30 nights and can be extended, so you can take the time you need." },
-  { q: "Can you help me choose a neighborhood?", a: "Yes — tell us how you live and work and we'll suggest the right side of town across Manhattan, the Bronx, Brooklyn and New Jersey." },
+  { q: "Can you help me choose a neighborhood?", a: "Yes — tell us how you live and work and we'll suggest the right Manhattan neighborhood." },
   { q: "What's in the apartment when I arrive?", a: "Furnished, professionally cleaned, with linens, a fully equipped kitchen and Wi‑Fi set up." },
 ];
 
@@ -36,7 +36,7 @@ export default function RelocationPage() {
         <FeatureCards
           items={[
             { icon: "/images/3d/key.png", title: "Move-in ready", bullets: ["Kitchens, linens and essentials", "Professionally cleaned", "Utilities set up"] },
-            { icon: "/images/3d/map.png", title: "Right neighborhood", bullets: ["Options across Manhattan, the Bronx, Brooklyn and New Jersey", "Neighborhood guidance", "Try an area before you commit"] },
+            { icon: "/images/3d/map.png", title: "Right neighborhood", bullets: ["Options across Manhattan", "Neighborhood guidance", "Try an area before you commit"] },
             { icon: "/images/3d/calendar.png", title: "Flexible terms", bullets: ["Stay month-plus", "Extend while you search", "No long lease required"] },
             { icon: "/images/3d/wifi.png", title: "Settle in fast", bullets: ["Fast Wi‑Fi from day one", "Space to work from home", "24/7 app support"] },
           ]}

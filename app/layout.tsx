@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | Nestly",
   },
   description:
-    "Move-in ready furnished apartments across Manhattan, the Bronx, Brooklyn and New Jersey for stays of 30 days or longer. Utilities and Wi‑Fi included.",
+    "Move-in ready furnished apartments across Manhattan for stays of 30 days or longer. Utilities and Wi‑Fi included.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

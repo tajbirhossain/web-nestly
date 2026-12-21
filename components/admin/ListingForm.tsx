@@ -46,9 +46,6 @@ type Form = {
 
 const AREA_CENTER: Record<Borough, [number, number]> = {
   Manhattan: [40.7831, -73.9712],
-  Bronx: [40.8448, -73.8648],
-  Brooklyn: [40.6782, -73.9442],
-  "New Jersey": [40.7178, -74.0431],
 };
 
 const blankForm = (): Form => ({
@@ -246,7 +243,7 @@ function ListingForm({ listing }: { listing?: Listing }) {
               lat={f.lat}
               lng={f.lng}
               center={AREA_CENTER[f.borough]}
-              state={f.borough === "New Jersey" ? "NJ" : "NY"}
+              state={"NY"}
               onAddress={(v) => set("address", v)}
               onPoint={(la, ln) => setF((p) => ({ ...p, lat: la, lng: ln }))}
             />

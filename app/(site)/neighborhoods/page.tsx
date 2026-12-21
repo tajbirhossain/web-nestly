@@ -8,7 +8,7 @@ import { getApartments } from "@/lib/listings";
 
 export const metadata: Metadata = {
   title: "NYC neighborhoods",
-  description: "Choose Nestly apartments by area — Upper East Side to New Jersey.",
+  description: "Choose Nestly apartments by area — Upper East Side to the Lower East Side.",
 };
 
 export default async function NeighborhoodsPage() {
@@ -19,7 +19,7 @@ export default async function NeighborhoodsPage() {
       <PageHero
         kicker="Explore the city"
         title="Neighborhoods made for living"
-        text="Choose Nestly apartments by area — from the Upper East Side to New Jersey."
+        text="Choose Nestly apartments by area — from the Upper East Side to the Lower East Side."
         image="/images/stock/nyc-neighborhood.jpg"
         actions={<Link href="/apartments" className="btn btn-primary">See all apartments</Link>}
       />
@@ -35,7 +35,7 @@ export default async function NeighborhoodsPage() {
                 return (
                   <Link
                     key={n.name}
-                    href={`/apartments?area=${encodeURIComponent(n.borough)}`}
+                    href={`/apartments?area=${encodeURIComponent(n.name)}`}
                     className="group overflow-hidden rounded-3xl border border-line bg-white p-2 transition hover:-translate-y-1 hover:shadow-xl"
                   >
                     <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
