@@ -4,6 +4,9 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import type { TourSection } from "@/lib/rooms";
 
+// Pulsing backdrop that shows until the photo paints over it.
+const loadingBg = "before:absolute before:inset-0 before:animate-pulse before:bg-line";
+
 /**
  * Listing photos: a five-photo grid, a photo tour grouped by room ("View all photos"),
  * and a full-screen lightbox. `tour` comes from photoTour() in lib/rooms.ts.
@@ -11,6 +14,7 @@ import type { TourSection } from "@/lib/rooms";
 export default function Gallery({ images, title, tour }: { images: string[]; title: string; tour: TourSection[] }) {
   const [open, setOpen] = useState<number | null>(null);
   const [touring, setTouring] = useState(false);
+  const [loaded, setLoaded] = useState<string | null>(null);
 
   const step = useCallback(
     (d: number) => setOpen((i) => (i === null ? i : (i + d + images.length) % images.length)),
@@ -49,7 +53,7 @@ export default function Gallery({ images, title, tour }: { images: string[]; tit
             type="button"
             onClick={() => setOpen(i)}
             aria-label={`Open photo ${i + 1} of ${images.length}${roomOf(src) ? `: ${roomOf(src)}` : ""}`}
-            className={`relative overflow-hidden bg-soft ${
+            className={`relative overflow-hidden bg-soft ${loadingBg} ${
               i === 0 ? `col-span-4 row-span-2 ${few ? "" : "md:col-span-2"}` : "hidden md:block"
             }`}
           >
@@ -89,7 +93,7 @@ export default function Gallery({ images, title, tour }: { images: string[]; tit
               <nav aria-label="Rooms" className="flex gap-4 overflow-x-auto py-6 [scrollbar-width:thin]">
                 {tour.map((s) => (
                   <a key={s.id} href={`#tour-${s.id}`} className="group w-28 shrink-0 text-sm">
-                    <span className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-soft">
+                    <span className={`relative block aspect-[4/3] overflow-hidden rounded-xl bg-soft ${loadingBg}`}>
                       <Image src={s.photos[0]} alt="" fill sizes="112px" className="object-cover transition group-hover:opacity-85" />
                     </span>
                     <span className="mt-1.5 block truncate font-medium">{s.title}</span>
@@ -111,7 +115,7 @@ export default function Gallery({ images, title, tour }: { images: string[]; tit
                       type="button"
                       onClick={() => setOpen(images.indexOf(src))}
                       aria-label={`Open ${s.title} photo ${k + 1}`}
-                      className={`relative overflow-hidden rounded-lg bg-soft ${k % 3 === 0 ? "col-span-2 aspect-[3/2]" : "aspect-square"}`}
+                      className={`relative overflow-hidden rounded-lg bg-soft ${loadingBg} ${k % 3 === 0 ? "col-span-2 aspect-[3/2]" : "aspect-square"}`}
                     >
                       <Image src={src} alt={`${s.title}, ${title}`} fill sizes="(min-width:768px) 600px, 100vw" className="object-cover" />
                     </button>
@@ -125,17 +129,34 @@ export default function Gallery({ images, title, tour }: { images: string[]; tit
 
       {open !== null && (
         <div role="dialog" aria-modal="true" aria-label={`${title} photos`} className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4">
-          <button type="button" aria-label="Close" onClick={() => setOpen(null)} className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20">
+          <button type="button" aria-label="Close" onClick={() => setOpen(null)} className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20">
             ×
           </button>
           {images.length > 1 && (
             <>
-              <button type="button" aria-label="Previous photo" onClick={() => step(-1)} className="absolute left-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20">‹</button>
-              <button type="button" aria-label="Next photo" onClick={() => step(1)} className="absolute right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20">›</button>
+              <button type="button" aria-label="Previous photo" onClick={() => step(-1)} className="absolute left-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20">‹</button>
+              <button type="button" aria-label="Next photo" onClick={() => step(1)} className="absolute right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20">›</button>
             </>
           )}
-          <div className="relative h-full max-h-[80vh] w-full max-w-5xl">
-            <Image src={images[open]} alt={`${title}: photo ${open + 1}`} fill sizes="90vw" className="object-contain" />
+          <div
+            onClick={() => step(1)}
+            className={`relative h-full max-h-[80vh] w-full max-w-5xl ${images.length > 1 ? "cursor-pointer" : ""}`}
+          >
+            {loaded !== images[open] && (
+              <div role="status" aria-label="Loading photo" className="absolute inset-0 flex items-center justify-center">
+                <span className="h-10 w-10 animate-spin rounded-full border-4 border-white/20 border-t-white" />
+              </div>
+            )}
+            <Image
+              key={images[open]}
+              src={images[open]}
+              alt={`${title}: photo ${open + 1}`}
+              fill
+              sizes="90vw"
+              className="object-contain"
+              onLoad={() => setLoaded(images[open])}
+              onError={() => setLoaded(images[open])}
+            />
           </div>
           <p className="absolute bottom-5 text-sm text-white/80">
             {roomOf(images[open]) ? `${roomOf(images[open])} · ` : ""}
