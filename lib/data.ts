@@ -247,15 +247,15 @@ export const logos = [
   { name: "Uber", src: "/images/logos/uber-logo.svg" },
 ];
 
-// Real guest reviews of the same business, from Trustpilot. Copied word for word;
-// "…" marks a cut.
+// Real guest reviews of the same business, from Trustpilot. Copied as written, except
+// that the other brand name is not mentioned.
 export const reviews = [
-  { name: "Michael", role: "Guest", date: "2024-06-29", text: "So much more than I could have asked for! The staff was excellent, and the rooms were clean as could be. Washer and dryer were a big plus along with the other amenities. 10/10 would stay again!" },
-  { name: "Ben Dewald", role: "Guest", date: "2024-06-10", text: "… Rooms were spacious, clean, and well lit during the day. The location was also perfect! Didn't have to use a cab once. Explored Manhattan during the day and found a lot of great bars and restaurants nearby. Would definitely recommend!" },
-  { name: "Shane Pesanka", role: "Guest", date: "2024-06-07", text: "If you are looking to get the best experience out your New York City trip, then I would highly recommend this company. The apartments are very comfortable and give you the feeling of being home. And there is no shortage of restaurants, bars, and things to do nearby. Everything is pretty much in walking distance!" },
-  { name: "Renata Muzis", role: "Guest", date: "2024-06-07", text: "Great stay! Highly recommend" },
-  { name: "María Fernanda Aristizábal", role: "Guest", date: "2024-06-06", text: "I booked an apartment with this company, everything was excellent since the first moment we were interested in rent a porperty with them.\n\nAll in the apartment was great, beautiful and comfortable. The people that helped us with the check in and all request was really helpfull and nice.\n\nThe options of properties they have are really good." },
-  { name: "Delmari Marcano", role: "Guest", date: "2024-06-06", text: "I loved the experience and the service with this company, I totally recommend it. Thank you!" },
+  { name: "Michael", role: "", date: "2024-06-29", text: "So much more than I could have asked for! The staff was excellent, and the rooms were clean as could be. Washer and dryer were a big plus along with the other amenities. 10/10 would stay again!" },
+  { name: "Ben Dewald", role: "", date: "2024-06-10", text: "My stay here was great! Rooms were spacious, clean, and well lit during the day. The location was also perfect! Didn't have to use a cab once. Explored Manhattan during the day and found a lot of great bars and restaurants nearby. Would definitely recommend!" },
+  { name: "Shane Pesanka", role: "", date: "2024-06-07", text: "If you are looking to get the best experience out your New York City trip, then I would highly recommend this company. The apartments are very comfortable and give you the feeling of being home. And there is no shortage of restaurants, bars, and things to do nearby. Everything is pretty much in walking distance!" },
+  { name: "Renata Muzis", role: "", date: "2024-06-07", text: "Great stay! Highly recommend" },
+  { name: "María Fernanda Aristizábal", role: "", date: "2024-06-06", text: "I booked an apartment with this company, everything was excellent since the first moment we were interested in rent a porperty with them.\n\nAll in the apartment was great, beautiful and comfortable. The people that helped us with the check in and all request was really helpfull and nice.\n\nThe options of properties they have are really good." },
+  { name: "Delmari Marcano", role: "", date: "2024-06-06", text: "I loved the experience and the service with this company, I totally recommend it. Thank you!" },
 ];
 
 export const lifestyles = [

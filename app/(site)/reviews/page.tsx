@@ -27,7 +27,7 @@ export default async function ReviewsPage() {
             <figure key={`${r.name}-${r.text.slice(0, 12)}`} className="rounded-3xl border border-line p-7">
               <div role="img" aria-label={`${r.rating} out of 5 stars`} className="text-brand">{"★".repeat(r.rating)}<span className="text-line">{"★".repeat(5 - r.rating)}</span></div>
               <blockquote className="mt-4 leading-relaxed">&ldquo;{r.text}&rdquo;</blockquote>
-              <figcaption className="mt-5 text-sm"><strong className="font-medium">{r.name}</strong><span className="text-muted"> · {r.role}</span>{r.verified && <span className="ml-2 rounded-full bg-brand-tint px-2 py-0.5 text-xs font-medium text-brand">Verified stay</span>}</figcaption>
+              <figcaption className="mt-5 text-sm"><strong className="font-medium">{r.name}</strong>{r.role && <span className="text-muted"> · {r.role}</span>}{r.verified && <span className="ml-2 rounded-full bg-brand-tint px-2 py-0.5 text-xs font-medium text-brand">Verified stay</span>}</figcaption>
             </figure>
           ))}
         </div>

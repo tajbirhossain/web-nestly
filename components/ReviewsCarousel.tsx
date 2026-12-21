@@ -96,7 +96,7 @@ export default function ReviewsCarousel({ items }: { items: Review[] }) {
                   </span>
                   <figcaption className="text-sm">
                     <strong className="block font-medium text-ink">{r.name}</strong>
-                    <span className="text-brand">{r.role}</span>
+                    {r.role && <span className="text-brand">{r.role}</span>}
                   </figcaption>
                 </div>
                 <div role="img" aria-label={`${rating} out of 5 stars`} className="mt-4 text-amber-400">
