@@ -11,8 +11,8 @@ server's disk. `.github/workflows/deploy.yml` tests every pull request and deplo
 3. **Photos:** create `/home/<account>/nestly-uploads` and copy `migration/uploads/` into it.
 4. **App:** Setup Node.js App → Node 24, Production, application root `nestly-app`, URL `nestly.nyc`,
    startup file `app.js`. Do not run "NPM Install".
-5. **Secrets:** in cPanel Terminal run `bash ~/nestly-src/deploy/setup-env.sh`, then
-   `bash ~/nestly-src/deploy/server-build.sh`.
+5. **Secrets:** in cPanel Terminal run `bash ~/nestly-src/deploy/go-live.sh` (database user,
+   admin password, data import and build).
 6. **GitHub → Settings → Secrets and variables → Actions**
    - Secrets: `SSH_HOST`, `SSH_USER`, `SSH_KEY` (authorised in cPanel → SSH Access), `SSH_KNOWN_HOSTS`.
    - Variables: `SITE_URL` (`https://nestly.nyc`) and `DEPLOY_ENABLED` = `true`.
