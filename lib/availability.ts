@@ -12,9 +12,9 @@ export async function fetchBookedRanges(slug: string): Promise<BookedRange[]> {
     // Bookings point at the listing id; match by slug too so sample and admin-made homes both work.
     const rows = await sql`
       select data from bookings
-      where data->>'status' = 'confirmed'
-        and (data->>'listingId' = ${slug}
-             or data->>'listingId' in (select id from listings where data->>'slug' = ${slug}))`;
+      where json_value(data, '$.status') = 'confirmed'
+        and (json_value(data, '$.listingId') = ${slug}
+             or json_value(data, '$.listingId') in (select id from listings where json_value(data, '$.slug') = ${slug}))`;
     return rows
       .map((r) => r.data as Booking)
       .filter((b) => b.checkIn && b.checkOut)

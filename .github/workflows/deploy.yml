@@ -1,0 +1,74 @@
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: ci-only
+          MARIADB_DATABASE: nestly_test
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm test
+        env:
+          TEST_DATABASE_URL: mysql://root:ci-only@127.0.0.1:3306/nestly_test
+      - run: npx tsc --noEmit
+
+  deploy:
+    needs: test
+    # Stays off until the server is ready: set the repository variable DEPLOY_ENABLED to "true".
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    env:
+      SSH_TARGET: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+      APP_DIR: ${{ vars.APP_DIR }}
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+          NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_CLIENT_ID }}
+      - name: Assemble the release
+        run: |
+          cp -r public .next/standalone/
+          cp -r .next/static .next/standalone/.next/
+      - name: Set up SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+      - name: Upload and restart
+        run: |
+          test -n "$APP_DIR"
+          ssh "$SSH_TARGET" "mkdir -p '$APP_DIR/release' '$APP_DIR/tmp' && rm -rf '$APP_DIR/release.previous' && cp -al '$APP_DIR/release' '$APP_DIR/release.previous'"
+          rsync -az --delete .next/standalone/ "$SSH_TARGET:$APP_DIR/release/"
+          rsync -az deploy/app.js "$SSH_TARGET:$APP_DIR/app.js"
+          ssh "$SSH_TARGET" "touch '$APP_DIR/tmp/restart.txt'"
+      - name: Refresh pages from the live database and check the site
+        run: |
+          curl -fsS --retry 10 --retry-delay 5 --retry-all-errors -X POST -H "x-deploy-secret: ${{ secrets.DEPLOY_SECRET }}" "$SITE_URL/api/revalidate"
+          curl -fsS --retry 5 --retry-delay 5 -o /dev/null "$SITE_URL/apartments"

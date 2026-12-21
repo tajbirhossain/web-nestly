@@ -12,13 +12,13 @@ const now = () => new Date().toISOString();
 
 async function insert(table: Table, record: { id: string }) {
   // Table comes from our own call sites below, never from user input.
-  await sql.query(`insert into ${table} (id, data) values ($1, $2::jsonb)`, [record.id, JSON.stringify(record)]);
+  await sql.query(`insert into ${table} (id, data) values (?, ?)`, [record.id, JSON.stringify(record)]);
   return true;
 }
 
 /** Admin bookings point at a listing id; the form only knows the slug. */
 async function listingIdFor(slug: string) {
-  const rows = await sql`select id from listings where data->>'slug' = ${slug} limit 1`;
+  const rows = await sql`select id from listings where json_value(data, '$.slug') = ${slug} limit 1`;
   return (rows[0]?.id as string | undefined) ?? slug;
 }
 

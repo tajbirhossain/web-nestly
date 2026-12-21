@@ -1,19 +1,20 @@
 // Creates the tables in db/schema.sql. Run with: npm run db:setup (reads .env.local).
 import { readFileSync } from "node:fs";
-import { neon } from "@neondatabase/serverless";
+import mysql from "mysql2/promise";
 
-const url = process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL;
-if (!url) {
-  console.error("DATABASE_URL is not set. Run `npx neon env pull` first.");
+const url = process.env.DATABASE_URL;
+if (!url?.startsWith("mysql")) {
+  console.error("Set DATABASE_URL to mysql://user:password@host:3306/database first.");
   process.exit(1);
 }
 
-const sql = neon(url);
+const db = await mysql.createConnection({ uri: url });
 const statements = readFileSync(new URL("../db/schema.sql", import.meta.url), "utf8")
+  .replace(/--.*$/gm, "")
   .split(";")
-  .map((s) => s.replace(/--.*$/gm, "").trim())
+  .map((s) => s.trim())
   .filter(Boolean);
-
-for (const s of statements) await sql.query(s);
-const tables = await sql`select table_name from information_schema.tables where table_schema = 'public' order by 1`;
-console.log("Tables:", tables.map((t) => t.table_name).join(", "));
+for (const s of statements) await db.query(s);
+const [tables] = await db.query("show tables");
+console.log("Tables:", tables.map((t) => Object.values(t)[0]).join(", "));
+await db.end();

@@ -45,3 +45,7 @@ next-env.d.ts
 
 # database backups made by migration scripts (contain guest data)
 /db/backups/
+
+# admin photo uploads and the one-off data export (contains guest data)
+/uploads/
+/migration/

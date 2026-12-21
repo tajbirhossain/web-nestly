@@ -26,7 +26,7 @@ export async function POST(req: Request) {
       const rows = await sql`select data from bookings where id = ${body.id} limit 1`;
       const b = rows[0]?.data as Booking | undefined;
       if (!b || b.status !== body.status) return NextResponse.json({ ok: false, skipped: "status changed" });
-      const listing = await sql`select data->>'title' as title, data->>'slug' as slug from listings where id = ${b.listingId} limit 1`;
+      const listing = await sql`select json_value(data, '$.title') as title, json_value(data, '$.slug') as slug from listings where id = ${b.listingId} limit 1`;
       const home = (listing[0]?.title as string | undefined) ?? "your home";
       const link = listing[0]?.slug ? `\n${siteUrl}/apartments/${listing[0].slug}` : "";
       const stay = `${home}${link}\n${b.checkIn} to ${b.checkOut}`;

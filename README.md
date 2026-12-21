@@ -29,21 +29,15 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Hosting
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+See [DEPLOY.md](DEPLOY.md): cPanel, MariaDB and GitHub Actions.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Database (MariaDB / MySQL)
 
-## Database (Neon)
-
-The demo runs on a Neon Postgres project (see `neon.ts`). The Neon CLI is a devDependency, so use `npx neon ...`.
-
-1. `npx neon login`, then `npx neon env pull` to write `DATABASE_URL` to `.env.local`.
-2. `npm run db:setup` creates the tables (`db/schema.sql`).
-3. Run `npm run dev`, open `/admin` and sign in. The first load seeds the demo data.
-
-Without `DATABASE_URL` the site runs on built-in sample data and admin edits stay in the browser.
+Set `DATABASE_URL=mysql://user:password@host:3306/database` in `.env.local`, then `npm run db:setup`.
+Without it the site runs on built-in sample data. The database tests run when `TEST_DATABASE_URL`
+points at a throwaway database (they delete its bookings); CI provides one.
 
 ## Admin sign-in
 
@@ -58,21 +52,15 @@ Each listing has a base monthly price plus optional custom prices for specific m
 
 Run the tests with `npm test`.
 
-## Photo uploads (Vercel Blob)
+## Photo uploads
 
-The admin listing form uploads photos to Vercel Blob (resized in the browser to 1800px first).
-
-1. Vercel dashboard → your project → Storage → Create a Blob store (public) and connect it to the project. This adds `BLOB_READ_WRITE_TOKEN`.
-2. Locally: `npx vercel env pull .env.local` (or paste the token into `.env.local`).
-3. On Vercel, also make sure `DATABASE_URL` is set for the project (the Neon integration can add it).
-
-Without the token, uploads show a clear error and the built-in image library still works.
+Photos from the admin are saved in `UPLOAD_DIR` (`./uploads` in development) and served at `/uploads/…`.
 
 ## Email (Resend)
 
 New booking, inquiry and host requests email the support address from Admin → Settings (per the notify toggles), guests get an acknowledgement, and confirming or declining a booking or host application emails that person.
 
-Set `RESEND_API_KEY` and `EMAIL_FROM` (a sender on a domain verified in Resend, e.g. `Nestly <bookings@yourdomain.com>`) in Vercel and `.env.local`. Without them nothing is sent; messages are only logged.
+Set `RESEND_API_KEY` and `EMAIL_FROM` (a sender on a domain verified in Resend, e.g. `Nestly <bookings@yourdomain.com>`) on the server and in `.env.local`. Without them nothing is sent; messages are only logged.
 
 ## Guest reviews (Sign in with Google)
 
@@ -80,7 +68,7 @@ Guests write reviews on `/reviews` and on each listing page after signing in wit
 
 Setup (one time):
 1. Google Cloud Console → APIs & Services → Credentials → **Create credentials → OAuth client ID** → type **Web application**.
-2. Under **Authorized JavaScript origins** add `http://localhost:3000` and your live URL (e.g. `https://web-nestly.vercel.app`). No redirect URI is needed.
-3. Copy the client ID into `NEXT_PUBLIC_GOOGLE_CLIENT_ID` in `.env.local` and in Vercel, then redeploy (it is inlined at build time).
+2. Under **Authorized JavaScript origins** add `http://localhost:3000` and your live URL (e.g. `https://nestly.nyc`). No redirect URI is needed.
+3. Copy the client ID into `NEXT_PUBLIC_GOOGLE_CLIENT_ID` in `.env.local` and in the GitHub repository variables, then redeploy (it is inlined at build time).
 
 Without the client ID the review form shows "opening soon" and the API refuses submissions.

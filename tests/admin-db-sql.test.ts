@@ -1,18 +1,13 @@
 import { readFileSync } from "node:fs";
-import { PGlite } from "@electric-sql/pglite";
-import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import mysql from "mysql2/promise";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
-// Runs the admin save endpoint against a real (in-process) Postgres with the project's
-// schema, to prove a stored booking quote can't be changed, added or removed by the client.
-const pg = vi.hoisted(() => ({ db: null as unknown as import("@electric-sql/pglite").PGlite }));
+// Runs the admin save endpoint against a real MariaDB with the project's schema, to prove
+// a stored booking quote can't be changed, added or removed by the client.
+// Needs TEST_DATABASE_URL (a throwaway database: its bookings are deleted). CI provides one.
+const url = process.env.TEST_DATABASE_URL;
+if (url) process.env.DATABASE_URL = url;
 
-vi.mock("@/lib/db", () => {
-  const TABLES = ["listings", "bookings", "inquiries", "hosts", "reviews", "posts", "settings"];
-  const sql = Object.assign(async () => [], {
-    query: async (text: string, params?: unknown[]) => (await pg.db.query(text, params)).rows,
-  });
-  return { dbEnabled: true, sql, TABLES, isTable: (t: unknown) => TABLES.includes(t as string) };
-});
 vi.mock("next/cache", () => ({ revalidateTag: vi.fn() }));
 
 const { POST } = await import("@/app/api/admin/db/route");
@@ -27,26 +22,34 @@ const save = (items: unknown[]) =>
     }),
   );
 
-const read = async (id: string) =>
-  ((await pg.db.query<{ data: Record<string, unknown> }>("select data from bookings where id = $1", [id])).rows[0]?.data);
+let db: mysql.Connection;
+const insert = (id: string, data: object) => db.query("insert into bookings (id, data) values (?, ?)", [id, JSON.stringify(data)]);
+const read = async (id: string) => {
+  const [rows] = await db.query<mysql.RowDataPacket[]>("select data from bookings where id = ?", [id]);
+  // mysql2 returns JSON columns either parsed or as text, depending on the server.
+  const data = rows[0]?.data;
+  return typeof data === "string" ? JSON.parse(data) : data;
+};
 
 const serverQuote = { currency: "USD", nights: 30, rentCents: 122_581, cleaningFeeCents: 20_000, totalCents: 142_581, segments: [] };
 const serverPolicy = { id: "strict", name: "Strict", summary: "Strict terms.", standard: true };
 
 beforeAll(async () => {
-  pg.db = new PGlite();
-  await pg.db.exec(readFileSync("db/schema.sql", "utf8"));
+  if (!url) return;
+  db = await mysql.createConnection({ uri: url, multipleStatements: true });
+  await db.query(readFileSync("db/schema.sql", "utf8"));
+});
+afterAll(async () => {
+  await db?.end();
 });
 beforeEach(async () => {
-  await pg.db.exec("delete from bookings");
+  if (!url) return;
+  await db.query("delete from bookings");
   // A booking created by the booking API, with its server-computed quote.
-  await pg.db.query("insert into bookings (id, data) values ($1, $2::jsonb)", [
-    "bk_server",
-    JSON.stringify({ id: "bk_server", status: "new", notes: "", quote: serverQuote, cancellationPolicy: serverPolicy }),
-  ]);
+  await insert("bk_server", { id: "bk_server", status: "new", notes: "", quote: serverQuote, cancellationPolicy: serverPolicy });
 });
 
-describe("admin booking saves vs. stored quotes (real Postgres)", () => {
+describe.skipIf(!url)("admin booking saves vs. stored quotes (real MariaDB)", () => {
   it("status/notes updates keep the stored quote even if the client sends a different one", async () => {
     const res = await save([{ id: "bk_server", status: "confirmed", notes: "ok", quote: { ...serverQuote, totalCents: 1 } }]);
     expect(res.status).toBe(200);
@@ -62,7 +65,7 @@ describe("admin booking saves vs. stored quotes (real Postgres)", () => {
   });
 
   it("a client can't attach a quote to a new or legacy booking", async () => {
-    await pg.db.query("insert into bookings (id, data) values ('bk_legacy', '{\"id\":\"bk_legacy\",\"status\":\"new\"}'::jsonb)");
+    await insert("bk_legacy", { id: "bk_legacy", status: "new" });
     await save([
       { id: "bk_legacy", status: "confirmed", quote: { totalCents: 1 } },
       { id: "bk_new", status: "new", quote: { totalCents: 1 } },
@@ -74,7 +77,7 @@ describe("admin booking saves vs. stored quotes (real Postgres)", () => {
   });
 });
 
-describe("admin booking saves vs. stored cancellation policy (real Postgres)", () => {
+describe.skipIf(!url)("admin booking saves vs. stored cancellation policy (real MariaDB)", () => {
   it("keeps the stored policy when the client sends a different one or none", async () => {
     await save([{ id: "bk_server", status: "confirmed", cancellationPolicy: { id: "flexible", name: "Free", summary: "x", standard: true } }]);
     let row = await read("bk_server");
@@ -94,7 +97,7 @@ describe("admin booking saves vs. stored cancellation policy (real Postgres)", (
   });
 
   it("keeps a stored policy on a legacy booking that has no quote", async () => {
-    await pg.db.query("insert into bookings (id, data) values ('bk_pol', $1::jsonb)", [JSON.stringify({ id: "bk_pol", status: "new", cancellationPolicy: serverPolicy })]);
+    await insert("bk_pol", { id: "bk_pol", status: "new", cancellationPolicy: serverPolicy });
     await save([{ id: "bk_pol", status: "confirmed" }]);
     const row = await read("bk_pol");
     expect(row.cancellationPolicy).toEqual(serverPolicy);

@@ -6,8 +6,9 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
     agentUpgrade: "security",
   },
-  // Photos uploaded from the admin live in Vercel Blob.
-  images: { remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }] },
+  // A self-contained server build, which is what gets copied to cPanel.
+  output: "standalone",
+  outputFileTracingExcludes: { "/*": ["./uploads/**", "./migration/**", "./db/backups/**"] },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

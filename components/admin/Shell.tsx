@@ -138,7 +138,7 @@ function Frame({ children }: { children: ReactNode }) {
           <div className="flex-1" />
           <span
             className="hidden items-center gap-1.5 text-xs text-muted sm:inline-flex"
-            title={status.remote ? "Edits are saved to the Neon database" : "No DATABASE_URL set — edits are saved in this browser only"}
+            title={status.remote ? "Edits are saved to the database" : "No DATABASE_URL set — edits are saved in this browser only"}
           >
             <span className={`h-2 w-2 rounded-full ${status.error ? "bg-bad" : status.remote ? "bg-ok" : "bg-warn"}`} />
             {status.remote ? "Neon database" : "Local demo data"}

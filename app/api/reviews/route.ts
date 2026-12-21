@@ -35,14 +35,14 @@ export async function POST(req: Request) {
     let slug: string | undefined;
     let title: string | undefined;
     if (body.listingSlug) {
-      const rows = await sql`select id, data->>'title' as title, data->>'slug' as slug from listings where data->>'slug' = ${body.listingSlug} limit 1`;
+      const rows = await sql`select id, json_value(data, '$.title') as title, json_value(data, '$.slug') as slug from listings where json_value(data, '$.slug') = ${body.listingSlug} limit 1`;
       if (!rows[0]) return NextResponse.json({ error: "We couldn't find that home" }, { status: 404 });
       slug = rows[0].slug as string;
       title = rows[0].title as string;
     }
 
     // One review per person per home, and a daily cap so one account can't flood the queue.
-    const mine = (await sql`select data from reviews where lower(data->>'email') = ${user.email}`).map((r) => r.data as Review);
+    const mine = (await sql`select data from reviews where lower(json_value(data, '$.email')) = ${user.email}`).map((r) => r.data as Review);
     if (mine.some((r) => (r.listingSlug ?? "") === (slug ?? ""))) {
       return NextResponse.json({ error: slug ? "You've already reviewed this home. Thank you!" : "You've already shared your feedback about Nestly. Thank you!" }, { status: 409 });
     }
@@ -56,8 +56,8 @@ export async function POST(req: Request) {
     if (slug) {
       const stays = await sql`
         select 1 from bookings
-        where data->>'status' = 'confirmed' and lower(data->>'email') = ${user.email}
-          and (data->>'listingId' = ${slug} or data->>'listingId' in (select id from listings where data->>'slug' = ${slug}))
+        where json_value(data, '$.status') = 'confirmed' and lower(json_value(data, '$.email')) = ${user.email}
+          and (json_value(data, '$.listingId') = ${slug} or json_value(data, '$.listingId') in (select id from listings where json_value(data, '$.slug') = ${slug}))
         limit 1`;
       verifiedStay = stays.length > 0;
     }
@@ -74,7 +74,7 @@ export async function POST(req: Request) {
       email: user.email,
       verifiedStay,
     };
-    await sql.query(`insert into reviews (id, data) values ($1, $2::jsonb)`, [review.id, JSON.stringify(review)]);
+    await sql.query(`insert into reviews (id, data) values (?, ?)`, [review.id, JSON.stringify(review)]);
 
     after(async () => {
       const s = await fetchSettings();

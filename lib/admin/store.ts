@@ -6,7 +6,7 @@ import { AuthError, clearAll, deleteRow, loadRemote, notifyStatus, saveRows, sav
 import { seedDB } from "./seed";
 import type { CollectionKey, DB, Settings } from "./types";
 
-// Admin data layer. When the server has DATABASE_URL (Neon), every read/write goes
+// Admin data layer. When the server has DATABASE_URL, every read/write goes
 // through /api/admin/db (see lib/admin/remote.ts) and an empty database is seeded
 // automatically. Without it, seed data is persisted in localStorage instead. Pages only talk to
 // `useDB()` and `actions`, so swapping in MySQL later only touches this file.

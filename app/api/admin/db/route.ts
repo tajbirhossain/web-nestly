@@ -52,10 +52,16 @@ function listingProblem(item: Record<string, unknown>): string | null {
 // Fields on a booking that only the booking API may write: the price quote and the
 // cancellation policy the guest saw. Admin saves can't add, change or remove them.
 const SERVER_OWNED_BOOKING_FIELDS = ["quote", "cancellationPolicy"];
-const keepStored = SERVER_OWNED_BOOKING_FIELDS.map(
-  (k) => `case when bookings.data ? '${k}' then jsonb_build_object('${k}', bookings.data->'${k}') else '{}'::jsonb end`,
-).join("\n                 || ");
-const stripClient = SERVER_OWNED_BOOKING_FIELDS.map((k) => ` - '${k}'`).join("");
+
+/** What the client sent, with the server-owned fields replaced by whatever is already stored. */
+function keepServerFields(item: object, stored: Record<string, unknown> | undefined) {
+  const data: Record<string, unknown> = { ...item };
+  for (const k of SERVER_OWNED_BOOKING_FIELDS) {
+    delete data[k];
+    if (stored && k in stored) data[k] = stored[k];
+  }
+  return data;
+}
 
 export async function POST(req: Request) {
   const denied = requireAdmin(req);
@@ -95,30 +101,25 @@ export async function POST(req: Request) {
       if (body.items.length) {
         // `ordered` stamps created_at so rows read back in array order (used when seeding).
         const base = Date.now();
-        const payload = body.items.map((item, i) => ({
-          id: item.id,
-          data: item,
-          created_at: body.ordered ? new Date(base - i * 1000).toISOString() : null,
-        }));
-        // Server-owned booking fields (see SERVER_OWNED_BOOKING_FIELDS) are stripped from
-        // what the client sends, and an existing booking keeps the values already stored.
-        const write =
-          body.table === "bookings"
-            ? `insert into bookings (id, data, created_at)
-               select e->>'id', (e->'data')${stripClient}, coalesce((e->>'created_at')::timestamptz, now())
-               from jsonb_array_elements($1::jsonb) e
-               on conflict (id) do update set data = excluded.data
-                 || ${keepStored}`
-            : `insert into ${body.table} (id, data, created_at)
-               select e->>'id', e->'data', coalesce((e->>'created_at')::timestamptz, now())
-               from jsonb_array_elements($1::jsonb) e
-               on conflict (id) do update set data = excluded.data`;
-        await sql.query(write, [JSON.stringify(payload)]);
+        const { table, items, ordered } = body;
+        await sql.transaction(async (query) => {
+          for (const [i, item] of items.entries()) {
+            const data =
+              table === "bookings"
+                ? keepServerFields(item, (await query(`select data from bookings where id = ? for update`, [item.id]))[0]?.data)
+                : item;
+            await query(`insert into ${table} (id, data, created_at) values (?, ?, ?) on duplicate key update data = values(data)`, [
+              item.id,
+              JSON.stringify(data),
+              new Date(ordered ? base - i * 1000 : base),
+            ]);
+          }
+        });
       }
       refreshSite(body.table);
     } else if (body.op === "delete") {
       if (!isTable(body.table) || typeof body.id !== "string") return NextResponse.json({ error: "Bad request" }, { status: 400 });
-      await sql.query(`delete from ${body.table} where id = $1`, [body.id]);
+      await sql.query(`delete from ${body.table} where id = ?`, [body.id]);
       refreshSite(body.table);
     } else if (body.op === "clear") {
       await Promise.all(TABLES.map((t) => sql.query(`delete from ${t}`)));

@@ -6,12 +6,12 @@ const db = vi.hoisted(() => ({ queries: [] as { text: string; params?: unknown[]
 
 vi.mock("@/lib/db", () => {
   const TABLES = ["listings", "bookings", "inquiries", "hosts", "reviews", "posts", "settings"];
-  const sql = Object.assign(async () => [], {
-    query: async (text: string, params?: unknown[]) => {
-      db.queries.push({ text, params });
-      return [];
-    },
-  });
+  const query = async (text: string, params?: unknown[]) => {
+    db.queries.push({ text, params });
+    // The stored row an admin booking save reads before writing.
+    return text.startsWith("select data from bookings") ? [{ data: { id: "bk_1", quote: { totalCents: 999 } } }] : [];
+  };
+  const sql = Object.assign(async () => [], { query, transaction: (work: (q: typeof query) => Promise<unknown>) => work(query) });
   return { dbEnabled: true, sql, TABLES, isTable: (t: unknown) => TABLES.includes(t as string) };
 });
 vi.mock("next/cache", () => ({ revalidateTag: vi.fn() }));
@@ -140,7 +140,7 @@ describe("signed-in admin writes are validated", () => {
     ];
     const res = await dbRoute.POST(json("http://localhost/api/admin/db", { op: "save", table: "listings", items: [{ id: "home", price: 1000, images: ["/a.jpg"], rooms }] }, cookie));
     expect(res.status).toBe(200);
-    const saved = (JSON.parse(db.queries[0].params![0] as string) as { data: { rooms: unknown } }[])[0].data.rooms;
+    const saved = (JSON.parse(db.queries[0].params![1] as string) as { rooms: unknown }).rooms;
     expect(saved).toEqual([
       { id: "br1", type: "bedroom", name: "Primary bedroom", beds: [{ type: "king", count: 1 }], photos: ["/a.jpg"] },
       { id: "lv", type: "living", name: "Living room", beds: [], photos: [] },
@@ -164,12 +164,9 @@ describe("signed-in admin writes are validated", () => {
       json("http://localhost/api/admin/db", { op: "save", table: "bookings", items: [{ id: "bk_1", status: "confirmed", quote: { totalCents: 1 } }] }, cookie),
     );
     expect(res.status).toBe(200);
-    const { text } = db.queries[0];
-    // New rows: client values are removed. Existing rows: stored values are written back.
-    // (Behavior is checked against real Postgres in admin-db-sql.test.ts.)
-    expect(text).toMatch(/\(e->'data'\) - 'quote' - 'cancellationPolicy'/);
-    expect(text).toMatch(/bookings\.data->'quote'/);
-    expect(text).toMatch(/bookings\.data->'cancellationPolicy'/);
+    // The client's quote is replaced by the stored one.
+    // (Behavior is checked against a real database in admin-db-sql.test.ts.)
+    expect(JSON.parse(db.queries[1].params![1] as string)).toEqual({ id: "bk_1", status: "confirmed", quote: { totalCents: 999 } });
   });
 
   it.each([
@@ -192,7 +189,7 @@ describe("signed-in admin writes are validated", () => {
       json("http://localhost/api/admin/db", { op: "save", table: "settings", items: [{ id: "main", cancellationPolicies: [{ id: "cp_holiday1", name: "  Holiday  ", summary: " No refunds in December. " }] }] }, cookie),
     );
     expect(res.status).toBe(200);
-    const saved = JSON.parse(db.queries[0].params![0] as string)[0].data;
+    const saved = JSON.parse(db.queries[0].params![1] as string);
     expect(saved.cancellationPolicies).toEqual([{ id: "cp_holiday1", name: "Holiday", summary: "No refunds in December." }]);
   });
 
