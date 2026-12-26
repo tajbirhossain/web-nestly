@@ -7,6 +7,7 @@ on:
 
 concurrency:
   group: deploy-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -35,17 +36,22 @@ jobs:
 
   deploy:
     needs: test
-    # Stays off until the SSH secrets are added: set the repository variable DEPLOY_ENABLED to "true".
+    # Runs only when the repository variable DEPLOY_ENABLED is "true" and the SSH secrets exist.
+    # The key is authorised on the server with a forced command (see DEPLOY.md), so it can only
+    # pull main and rebuild Nestly; whatever command is passed below is ignored by the server.
     if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
         run: |
           install -m 700 -d ~/.ssh
-          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
       - name: Pull and build on the server
-        run: ssh "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" 'cd ~/nestly-src && git fetch -q --depth 1 origin main && git checkout -q -f FETCH_HEAD && bash deploy/server-build.sh'
+        run: ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" deploy
       - name: Check the site
         run: curl -fsS --retry 10 --retry-delay 5 --retry-all-errors -o /dev/null "${{ vars.SITE_URL }}/apartments"

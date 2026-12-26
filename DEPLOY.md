@@ -14,8 +14,12 @@ server's disk. `.github/workflows/deploy.yml` tests every pull request and deplo
 5. **Secrets:** in cPanel Terminal run `bash ~/nestly-src/deploy/go-live.sh` (database user,
    admin password, data import and build).
 6. **GitHub → Settings → Secrets and variables → Actions**
-   - Secrets: `SSH_HOST`, `SSH_USER`, `SSH_KEY` (authorised in cPanel → SSH Access), `SSH_KNOWN_HOSTS`.
+   - Secrets: `SSH_HOST`, `SSH_USER`, `SSH_KEY`, `SSH_KNOWN_HOSTS`.
    - Variables: `SITE_URL` (`https://nestly.nyc`) and `DEPLOY_ENABLED` = `true`.
+   - The deploy key is added to `~/.ssh/authorized_keys` on the server with a forced command, so it can only
+     update Nestly and cannot open a shell or touch the other sites on the account:
+     `command="cd ~/nestly-src && git fetch -q --depth 1 origin main && git checkout -q -f FETCH_HEAD && bash deploy/server-build.sh",restrict ssh-ed25519 AAAA… github-actions-deploy-nestly`
+   - To revoke it, delete that line from `~/.ssh/authorized_keys` and the secrets in GitHub.
 
 ## Rollback
 Revert the commit and let it deploy again.
