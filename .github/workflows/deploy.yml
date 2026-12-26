@@ -32,6 +32,8 @@ jobs:
       - run: npm test
         env:
           TEST_DATABASE_URL: mysql://root:ci-only@127.0.0.1:3306/nestly_test
+      # A fresh checkout has no generated route types yet.
+      - run: npx next typegen
       - run: npx tsc --noEmit
 
   deploy:
