@@ -52,7 +52,7 @@ export default async function Footer() {
             {supportEmail}
           </a>
           {phone && (
-            <a href={`tel:${phone.replace(/[^+d]/g, "")}`} className="mt-2 block text-[15px] text-white/80 hover:text-white">
+            <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="mt-2 block text-[15px] text-white/80 hover:text-white">
               {phone}
             </a>
           )}

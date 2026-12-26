@@ -49,7 +49,7 @@ export default async function ContactPage() {
               {phone && (
                 <>
                   <p className="mt-6 text-sm text-white/60">Phone</p>
-                  <a href={`tel:${phone.replace(/[^+d]/g, "")}`} className="text-xl underline underline-offset-4">{phone}</a>
+                  <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="text-xl underline underline-offset-4">{phone}</a>
                 </>
               )}
               <p className="mt-6 text-sm text-white/60">Based in</p>

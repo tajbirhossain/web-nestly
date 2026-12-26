@@ -180,7 +180,7 @@ export const seedDB: DB = {
   settings: {
     siteName: "Nestly",
     supportEmail: "hello@nestly.nyc",
-    phone: "+1 (212) 555-0100",
+    phone: "+1 (570) 514-4491",
     minStayDays: 30,
     bookingsOpen: true,
     notifyBookings: true,
