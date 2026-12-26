@@ -56,11 +56,11 @@ Run the tests with `npm test`.
 
 Photos from the admin are saved in `UPLOAD_DIR` (`./uploads` in development) and served at `/uploads/…`.
 
-## Email (Resend)
+## Email (SMTP or Resend)
 
 New booking, inquiry and host requests email the support address from Admin → Settings (per the notify toggles), guests get an acknowledgement, and confirming or declining a booking or host application emails that person.
 
-Set `RESEND_API_KEY` and `EMAIL_FROM` (a sender on a domain verified in Resend, e.g. `Nestly <bookings@yourdomain.com>`) on the server and in `.env.local`. Without them nothing is sent; messages are only logged.
+Set either SMTP (`SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, optional `SMTP_PORT`, plus `EMAIL_FROM`) or Resend (`RESEND_API_KEY` plus `EMAIL_FROM`) on the server and in `.env.local`. SMTP wins when both are set. For Gmail use `smtp.gmail.com`, the account address and an app password, and set `EMAIL_FROM` to an address listed under Gmail's "Send mail as" (e.g. `Nestly <hello@nestly.nyc>`). Without any of it nothing is sent; messages are only logged.
 
 ## Guest reviews (Sign in with Google)
 

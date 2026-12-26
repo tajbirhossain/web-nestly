@@ -83,7 +83,7 @@ export async function POST(req: Request) {
     // Record the cancellation policy the guest was shown, so later edits don't change their terms.
     policy = snapshotPolicy(termsOf(apt).cancellation, settings.cancellationPolicies);
   }
-  // Stored in the database so it shows up in the admin. TODO: also email hello@nestly.nyc (Resend/SMTP).
+  // Stored in the database so it shows up in the admin, and emailed to the support address below.
   try {
     const stored = await saveSubmission(type, body, name, quote, policy);
     if (!stored) console.log("[inquiry] no database configured, not stored:", type, { name, email });
