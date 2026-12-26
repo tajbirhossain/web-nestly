@@ -21,6 +21,10 @@ server's disk. `.github/workflows/deploy.yml` tests every pull request and deplo
      `command="cd ~/nestly-src && git fetch -q --depth 1 origin main && git checkout -q -f FETCH_HEAD && bash deploy/server-build.sh",restrict ssh-ed25519 AAAA… github-actions-deploy-nestly`
    - To revoke it, delete that line from `~/.ssh/authorized_keys` and the secrets in GitHub.
 
+## Automatic deploys
+
+Every push to `main` runs the tests and type-check, then deploys to cPanel and checks `/apartments`. Pull requests only run the tests.
+
 ## Rollback
 Revert the commit and let it deploy again.
 
